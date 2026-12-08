@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية سيجما لإدارة المرافق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #061224;
+      --bg-card: rgba(13, 28, 51, 0.9);
+      --bg-card-soft: rgba(18, 37, 66, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-blue: #38bdf8;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --danger-red: #ef4444;
+      --header-h: 78px;
+      --bottom-h: 62px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(34, 211, 238, 0.14), transparent 38%),
+        radial-gradient(circle at 15% 35%, rgba(56, 189, 248, 0.12), transparent 42%),
+        linear-gradient(180deg, #050f1e 0%, #081830 55%, #050e1c 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-top: calc(var(--header-h) + 12px);
+      padding-bottom: calc(var(--bottom-h) + 32px);
+      line-height: 1.6;
+    }
+
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 100;
+      background: rgba(6, 18, 36, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+      color: #04101f;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .page-brand-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-btn {
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(34, 211, 238, 0.22);
+    }
+
+    .header-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .salawat-text {
+      color: #e2e8f0;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-channel-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .yt-badge {
+      background: var(--danger-red);
+      color: #fff;
+      font-size: 9px;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-weight: 900;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 6px 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(20px, 5vw, 32px);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .highlight-fm {
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.12);
+      padding: 0 8px;
+      border-radius: 8px;
+      border-bottom: 2px solid var(--accent-cyan);
+      font-weight: 900;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .service-column {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .main-service-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .main-service-btn:active {
+      transform: scale(0.99);
+    }
+
+    .hard-main-btn {
+      background: linear-gradient(135deg, #0284c7, #22d3ee);
+      color: #041222;
+    }
+
+    .soft-main-btn {
+      background: linear-gradient(135deg, #059669, #34d399);
+      color: #041a12;
+    }
+
+    .sub-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 10px 0 8px;
+      font-weight: 700;
+    }
+
+    .sub-buttons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sub-btn {
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .sub-btn:hover,
+    .sub-btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--accent-cyan);
+    }
+
+    .courses-cta-strip {
+      margin-top: 16px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.18), rgba(56, 189, 248, 0.28), rgba(34, 211, 238, 0.18));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .courses-cta-strip:hover {
+      filter: brightness(1.08);
+    }
+
+    .cta-strip-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .cta-strip-badge {
+      background: var(--accent-cyan);
+      color: #041120;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .status-section {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .progress-card {
+      grid-column: 1 / -1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-foot {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .training-courses-section {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-heading-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .section-heading-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* شريط البحث تحت كلمة الدورات التدريبية */
+    .course-search-box {
+      position: relative;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-search-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 11px;
+      padding: 9px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-search-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+    }
+
+    .course-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .clear-search-btn {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .course-track-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      margin-bottom: 10px;
+    }
+
+    .course-track-row:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 720px) {
+      .course-track-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    }
+
+    .track-label-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .hard-track-badge {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .soft-track-badge {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .track-buttons-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .track-nav-btn {
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .track-nav-btn:hover,
+    .track-nav-btn.active {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .systems-feed-section {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .systems-group-banner {
+      background: rgba(13, 28, 51, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--accent-cyan);
+    }
+
+    .banner-single-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .banner-count-tag {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .system-course-card {
+      background: rgba(248, 250, 252, 0.98);
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 28px rgba(2, 8, 23, 0.35);
+      border: 2px solid transparent;
+      scroll-margin-top: calc(var(--header-h) + 14px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .system-course-card.highlighted {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.35), 0 14px 30px rgba(2, 8, 23, 0.45);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pills-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .system-num-box {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 15px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .system-card-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .system-card-desc {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .learn-heading {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0284c7;
+      margin-bottom: 8px;
+    }
+
+    .learn-list {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+
+    .learn-list li {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      padding: 3px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .learn-list li::before {
+      content: "•";
+      color: #0284c7;
+      font-size: 16px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .lessons-counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .card-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .card-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #22d3ee);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .card-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .card-action-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      transition: 0.18s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-start-course {
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-course-page,
+    .btn-show-content {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .card-action-btn:hover {
+      filter: brightness(0.97);
+    }
+
+    .collapsible-syllabus {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+    }
+
+    .collapsible-syllabus.open {
+      display: block;
+    }
+
+    .syllabus-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #ffffff;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .syllabus-step-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-check {
+      accent-color: #0284c7;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .empty-search-msg {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-h);
+      z-index: 100;
+      background: rgba(6, 18, 36, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 100%;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .nav-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-row-1">
+      <div class="brand-group">
+        <div class="brand-logo">Σ</div>
+        <div class="page-brand-title" id="brandTitle">أكاديمية سيجما لإدارة المرافق</div>
+      </div>
+      <button class="lang-btn" id="langToggleBtn" type="button">English</button>
+    </div>
+
+    <div class="header-row-2">
+      <div class="salawat-text" id="salawatText">صلّ على النبي ﷺ وذكّر غيرك ♥</div>
+      <a class="yt-channel-link" href="https://youtube.com/channel/UCB-R3dwCPV9X-K4fOquIoqw?si=QjMrOYeqTqQdriJG" target="_blank" rel="noopener noreferrer">
+        <span class="yt-badge">▶</span>
+        <span id="ytChannelName">قناة معجزة القرآن الكريم</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero-title" id="heroTitle">
+        <span class="highlight-fm">أكاديمية سيجما لإدارة المرافق</span>
+      </h1>
+      <p class="hero-subtitle" id="heroSubtitle">
+        دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة.
+      </p>
+    </section>
+
+    <section class="services-grid" id="servicesGrid">
+      <div class="service-column">
+        <button class="main-service-btn hard-main-btn" type="button" onclick="jumpToSystem('sys-1')">
+          <span id="hardMainLabel">الخدمات الصلبة</span>
+          <span>⚙️</span>
+        </button>
+
+        <div class="sub-label" id="hardSubLabel">أقسام التدريب (الخدمات الصلبة):</div>
+        <div class="sub-buttons-wrap">
+          <button class="sub-btn" type="button" data-sys="sys-1" onclick="jumpToSystem('sys-1')">التكييف والتهوية</button>
+          <button class="sub-btn" type="button" data-sys="sys-2" onclick="jumpToSystem('sys-2')">الكهرباء والإضاءة</button>
+          <button class="sub-btn" type="button" data-sys="sys-3" onclick="jumpToSystem('sys-3')">السباكة والمياه</button>
+          <button class="sub-btn" type="button" data-sys="sys-4" onclick="jumpToSystem('sys-4')">السلامة من الحرائق</button>
+          <button class="sub-btn" type="button" data-sys="sys-5" onclick="jumpToSystem('sys-5')">المصاعد والسلالم</button>
+          <button class="sub-btn" type="button" data-sys="sys-6" onclick="jumpToSystem('sys-6')">الإنشائي و BMS</button>
+        </div>
+      </div>
+
+      <div class="service-column">
+        <button class="main-service-btn soft-main-btn" type="button" onclick="jumpToSystem('sys-7')">
+          <span id="softMainLabel">الخدمات الناعمة</span>
+          <span>🏢</span>
+        </button>
+
+        <div class="sub-label" id="softSubLabel">أقسام التدريب (الخدمات الناعمة):</div>
+        <div class="sub-buttons-wrap">
+          <button class="sub-btn" type="button" data-sys="sys-7" onclick="jumpToSystem('sys-7')">النظافة والتعقيم</button>
+          <button class="sub-btn" type="button" data-sys="sys-8" onclick="jumpToSystem('sys-8')">الأمن والحراسة</button>
+          <button class="sub-btn" type="button" data-sys="sys-9" onclick="jumpToSystem('sys-9')">تنسيق الحدائق</button>
+          <button class="sub-btn" type="button" data-sys="sys-10" onclick="jumpToSystem('sys-10')">مكافحة الآفات</button>
+          <button class="sub-btn" type="button" data-sys="sys-11" onclick="jumpToSystem('sys-11')">الضيافة والتموين</button>
+          <button class="sub-btn" type="button" data-sys="sys-12" onclick="jumpToSystem('sys-12')">الاستقبال والكونسيرج</button>
+          <button class="sub-btn" type="button" data-sys="sys-13" onclick="jumpToSystem('sys-13')">مواقف السيارات</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="courses-cta-strip" role="button" tabindex="0" onclick="scrollToEl('trainingCoursesSection')">
+      <span class="cta-strip-title" id="ctaStripTitle">عرض الدورات التدريبية</span>
+      <span class="cta-strip-badge" id="ctaStripBadge">استعراض الأقسام ↓</span>
+    </div>
+
+    <section class="status-section" id="statusSection" aria-label="حالة محتوى الصفحة">
+      <div class="stat-card">
+        <div class="stat-num" id="coursesCount">13</div>
+        <div class="stat-label" id="coursesLabel">دورة</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-num" id="lessonsCount">52</div>
+        <div class="stat-label" id="lessonsLabel">درس</div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span id="overallProgressTitle">تقدمك العام</span>
+          <span id="overallProgressText">0 / 52 (0%)</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="overallProgressBar"></div>
+        </div>
+        <div class="progress-foot">
+          <span id="deviceSavedNote">التقدم محفوظ على جهازك.</span>
+          <span id="percentBadge">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="training-courses-section" id="trainingCoursesSection" aria-label="الدورات التدريبية">
+      <div class="section-heading-row">
+        <h2 class="section-heading-title" id="coursesSectionTitle">الدورات التدريبية</h2>
+        <span class="section-heading-sub" id="coursesSectionHint">اختر نظاماً أو قسماً للانتقال مباشرة إلى بطاقته التدريبية</span>
+      </div>
+
+      <!-- شريط البحث تحت كلمة الدورات التدريبية -->
+      <div class="course-search-box">
+        <input
+          type="search"
+          id="courseSearchInput"
+          class="course-search-input"
+          placeholder="ابحث عن نظام أو قسم (مثال: التكييف، الكهرباء، النظافة، الأمن...)"
+          oninput="applyCourseSearch()"
+        />
+        <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="clearCourseSearch()">مسح</button>
+      </div>
+
+      <div class="course-track-row">
+        <div class="track-label-badge hard-track-badge" id="hardTrackBadge">⚙️ الخدمات الصلبة</div>
+        <div class="track-buttons-list" id="hardTrackButtons"></div>
+      </div>
+
+      <div class="course-track-row">
+        <div class="track-label-badge soft-track-badge" id="softTrackBadge">🏢 الخدمات الناعمة</div>
+        <div class="track-buttons-list" id="softTrackButtons"></div>
+      </div>
+    </section>
+
+    <section class="systems-feed-section" id="systemsFeedSection" aria-label="محتوى التدريب لأقسام خدمات المرافق">
+      <div class="systems-group-banner" id="hardBanner">
+        <span class="banner-single-line">الخدمات الصلبة — الأنظمة (1 إلى 6)</span>
+        <span class="banner-count-tag">6 أنظمة</span>
+      </div>
+      <div id="hardCardsContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+      <div class="systems-group-banner" id="softBanner">
+        <span class="banner-single-line">أبرز أنواع الخدمات الناعمة — الأقسام (7 إلى 13)</span>
+        <span class="banner-count-tag">7 أقسام</span>
+      </div>
+      <div id="softCardsContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+      <div class="empty-search-msg" id="emptySearchMsg">لا توجد نتائج مطابقة لبحثك حالياً.</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button class="nav-item active" type="button" onclick="setActiveNav(this, 'systemsFeedSection')">
+      <span class="nav-icon">🎓</span>
+      <span id="navCourses">الدورات</span>
+    </button>
+    <button class="nav-item" type="button" onclick="setActiveNav(this, 'servicesGrid')">
+      <span class="nav-icon">🧭</span>
+      <span id="navPaths">المسارات</span>
+    </button>
+    <button class="nav-item" type="button" onclick="setActiveNav(this, 'statusSection')">
+      <span class="nav-icon">🧮</span>
+      <span id="navCalcs">الحاسبات</span>
+    </button>
+    <button class="nav-item" type="button" onclick="setActiveNav(this, 'trainingCoursesSection')">
+      <span class="nav-icon">📚</span>
+      <span id="navResources">الموارد</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'fm_13_systems_lessons_v1';
+    let currentLang = 'ar';
+
+    const systemsData = [
+      {
+        id: 'sys-1', num: 1, track: 'hard',
+        btnAr: 'أنظمة التكييف والتهوية (HVAC)', btnEn: 'HVAC Systems',
+        levelAr: 'مبتدئ - متقدم', levelEn: 'Beginner - Advanced',
+        durationAr: '1 س 30 د', durationEn: '1h 30m',
+        titleAr: 'أنظمة التكييف والتهوية (HVAC)', titleEn: 'HVAC Systems',
+        descAr: 'صيانة وإدارة أجهزة التدفئة والتبريد وتنقية الهواء.',
+        descEn: 'Maintenance and management of heating, cooling, and air purification equipment.',
+        learnAr: [
+          'صيانة وإدارة أجهزة التدفئة والتبريد وتنقية الهواء',
+          'فحص وحدات التبريد والمبردات ومراوح التهوية',
+          'تنظيف الفلاتر وضبط جودة الهواء والتهوية',
+          'جداول الصيانة الوقائية ومعالجة أعطال التبريد'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-2', num: 2, track: 'hard',
+        btnAr: 'الأنظمة الكهربائية والإضاءة', btnEn: 'Electrical & Lighting',
+        levelAr: 'متوسط', levelEn: 'Intermediate',
+        durationAr: '1 س 20 د', durationEn: '1h 20m',
+        titleAr: 'الأنظمة الكهربائية والإضاءة', titleEn: 'Electrical & Lighting Systems',
+        descAr: 'صيانة المولدات، اللوحات الكهربائية، وشبكات الإنارة.',
+        descEn: 'Maintenance of generators, electrical panels, and lighting networks.',
+        learnAr: [
+          'صيانة المولدات الاحتياطية واختبارات التشغيل والتحميل',
+          'فحص اللوحات الكهربائية والقواطع والتوصيلات',
+          'إدارة شبكات الإنارة الداخلية والخارجية وكفاءة الطاقة',
+          'إجراءات السلامة الكهربائية وفحص الأعطال'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-3', num: 3, track: 'hard',
+        btnAr: 'السباكة وشبكات المياه', btnEn: 'Plumbing & Water',
+        levelAr: 'مبتدئ - متوسط', levelEn: 'Beginner - Intermediate',
+        durationAr: '1 س 15 د', durationEn: '1h 15m',
+        titleAr: 'السباكة وشبكات المياه', titleEn: 'Plumbing & Water Networks',
+        descAr: 'صيانة مواسير المياه والصرف الصحي ومعالجة المياه.',
+        descEn: 'Maintenance of water pipes, drainage networks, and water treatment.',
+        learnAr: [
+          'صيانة مواسير المياه والصرف الصحي ومنع التسريبات',
+          'تشغيل وفحص مضخات المياه والخزانات والصمامات',
+          'أنظمة معالجة المياه والفلترة ومراقبة الجودة',
+          'الفحص الدوري لشبكات التصريف والغرف التفتيشية'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-4', num: 4, track: 'hard',
+        btnAr: 'أنظمة السلامة من الحرائق', btnEn: 'Fire Safety Systems',
+        levelAr: 'متوسط - متقدم', levelEn: 'Intermediate - Advanced',
+        durationAr: '1 س 25 د', durationEn: '1h 25m',
+        titleAr: 'أنظمة السلامة من الحرائق', titleEn: 'Fire Safety Systems',
+        descAr: 'صيانة واختبار كاشفات الدخان، الرشاشات، وأنظمة الإنذار والإطفاء.',
+        descEn: 'Maintenance and testing of smoke detectors, sprinklers, alarm, and suppression systems.',
+        learnAr: [
+          'صيانة واختبار كاشفات الدخان والحرارة ولوحات الإنذار',
+          'فحص شبكات الرشاشات ومضخات الحريق والمحابس',
+          'اختبار أنظمة الإطفاء وطفايات الحريق ومسارات الإخلاء',
+          'توثيق الاختبارات الدورية والجاهزية للطوارئ'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-5', num: 5, track: 'hard',
+        btnAr: 'المصاعد والسلالم المتحركة', btnEn: 'Elevators & Escalators',
+        levelAr: 'متوسط', levelEn: 'Intermediate',
+        durationAr: '55 د', durationEn: '55m',
+        titleAr: 'المصاعد والسلالم المتحركة', titleEn: 'Elevators & Escalators',
+        descAr: 'الفحص الدوري وصيانة الحركة الرأسية.',
+        descEn: 'Periodic inspection and vertical movement maintenance.',
+        learnAr: [
+          'الفحص الدوري وصيانة الحركة الرأسية للمصاعد والسلالم',
+          'فحص أنظمة الأمان والطوارئ والأبواب والمحركات',
+          'متابعة بلاغات الأعطال وبروتوكولات إنقاذ المحتجزين',
+          'إدارة عقود الصيانة المتخصصة ومؤشرات الأداء'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-6', num: 6, track: 'hard',
+        btnAr: 'الصيانة الإنشائية و BMS', btnEn: 'Structural & BMS',
+        levelAr: 'متوسط - متقدم', levelEn: 'Intermediate - Advanced',
+        durationAr: '1 س 40 د', durationEn: '1h 40m',
+        titleAr: 'صيانة الهيكل الإنشائي وأنظمة إدارة المباني (BMS)',
+        titleEn: 'Structural Maintenance & BMS',
+        descAr: 'إصلاح الأسقف، الجدران، الواجهات، والأبواب والنوافذ + مراقبة والتحكم الآلي في أنظمة الطاقة والتشغيل.',
+        descEn: 'Roofs, walls, facades, doors/windows repair + automated monitoring & control of energy and operations.',
+        learnAr: [
+          'إصلاح الأسقف، الجدران، الواجهات، والأبواب والنوافذ',
+          'معالجة العزل والتشققات وعناصر التشطيب الإنشائي',
+          'مراقبة والتحكم الآلي في أنظمة الطاقة والتشغيل عبر BMS',
+          'ضبط السيناريوهات والإنذارات لتحسين كفاءة المبنى'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-7', num: 7, track: 'soft',
+        btnAr: 'خدمات النظافة والتعقيم', btnEn: 'Cleaning & Sanitization',
+        levelAr: 'مبتدئ - متوسط', levelEn: 'Beginner - Intermediate',
+        durationAr: '1 س 05 د', durationEn: '1h 05m',
+        titleAr: 'خدمات النظافة والتعقيم', titleEn: 'Cleaning & Sanitization Services',
+        descAr: 'تنظيف المكاتب، الأرضيات، الواجهات الزجاجية، وإدارة النفايات وإعادة التدوير.',
+        descEn: 'Cleaning offices, floors, glass facades, and waste management & recycling.',
+        learnAr: [
+          'تنظيف المكاتب، الأرضيات، والواجهات الزجاجية بمعايير جودة',
+          'بروتوكولات التعقيم الدوري للمناطق والمرافق المشتركة',
+          'إدارة النفايات وإعادة التدوير والفرز الآمن',
+          'جدولة فرق العمل ومراقبة الأداء اليومي'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-8', num: 8, track: 'soft',
+        btnAr: 'الأمن والحراسة', btnEn: 'Security & Guarding',
+        levelAr: 'مبتدئ - متوسط', levelEn: 'Beginner - Intermediate',
+        durationAr: '1 س 10 د', durationEn: '1h 10m',
+        titleAr: 'الأمن والحراسة', titleEn: 'Security & Guarding',
+        descAr: 'توفير حراس الأمن، مراقبة الكاميرات (CCTV)، وإدارة الدخول والخروج (Access Control).',
+        descEn: 'Providing security guards, CCTV monitoring, and Access Control management.',
+        learnAr: [
+          'توفير حراس الأمن وتنظيم المناوبات ونقاط التفتيش',
+          'مراقبة الكاميرات (CCTV) وتوثيق الملاحظات والحوادث',
+          'إدارة الدخول والخروج (Access Control) للزوار والموظفين',
+          'التنسيق الأمني وإجراءات التعامل مع الطوارئ'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-9', num: 9, track: 'soft',
+        btnAr: 'تنسيق الحدائق', btnEn: 'Landscaping',
+        levelAr: 'مبتدئ', levelEn: 'Beginner',
+        durationAr: '50 د', durationEn: '50m',
+        titleAr: 'تنسيق الحدائق (Landscaping)', titleEn: 'Landscaping',
+        descAr: 'العناية بالمساحات الخضراء الداخلية والخارجية وأعمال الري.',
+        descEn: 'Caring for indoor and outdoor green spaces and irrigation works.',
+        learnAr: [
+          'العناية بالمساحات الخضراء الداخلية والخارجية والأشجار',
+          'تشغيل وصيانة شبكات الري وجدولة فترات السقي',
+          'تسميد التربة والعناية الموسمية بالنباتات والمسطحات',
+          'الحفاظ على المظهر الجمالي للمداخل والساحات'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-10', num: 10, track: 'soft',
+        btnAr: 'مكافحة الآفات', btnEn: 'Pest Control',
+        levelAr: 'مبتدئ - متوسط', levelEn: 'Beginner - Intermediate',
+        durationAr: '45 د', durationEn: '45m',
+        titleAr: 'مكافحة الآفات', titleEn: 'Pest Control',
+        descAr: 'الوقاية الدورية ومعالجة الحشرات والقوارض لضمان بيئة صحية.',
+        descEn: 'Periodic prevention and treatment of insects and rodents for a healthy environment.',
+        learnAr: [
+          'الوقاية الدورية ومعالجة الحشرات والقوارض لضمان بيئة صحية',
+          'تحديد نقاط الجذب والمخاطر داخل المباني والمنشآت',
+          'استخدام الحلول الوقائية المعتمدة وسجلات المتابعة',
+          'قياس فعالية المعالجة ومنع تكرار البلاغات'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-11', num: 11, track: 'soft',
+        btnAr: 'الضيافة والتموين', btnEn: 'Catering & Hospitality',
+        levelAr: 'مبتدئ - متوسط', levelEn: 'Beginner - Intermediate',
+        durationAr: '55 د', durationEn: '55m',
+        titleAr: 'خدمات الضيافة والتموين (Catering)', titleEn: 'Catering & Hospitality Services',
+        descAr: 'إدارة المقاهي، توفير المشروبات، وخدمات الضيافة للاجتماعات والفعاليات.',
+        descEn: 'Managing cafes, providing beverages, and hospitality services for meetings and events.',
+        learnAr: [
+          'إدارة المقاهي وتوفير المشروبات الساخنة والباردة',
+          'تقديم خدمات الضيافة للاجتماعات والفعاليات باحترافية',
+          'معايير السلامة الغذائية والتخزين والجاهزية اليومية',
+          'إدارة مستلزمات الضيافة وتلبية الطلبات الخاصة'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-12', num: 12, track: 'soft',
+        btnAr: 'الاستقبال والكونسيرج', btnEn: 'Reception & Concierge',
+        levelAr: 'مبتدئ', levelEn: 'Beginner',
+        durationAr: '50 د', durationEn: '50m',
+        titleAr: 'خدمات الاستقبال والكونسيرج', titleEn: 'Reception & Concierge Services',
+        descAr: 'إدارة مكاتب الاستقبال، استقبال الزوار، وإدارة البريد والطرود.',
+        descEn: 'Managing reception desks, welcoming visitors, and handling mail and parcels.',
+        learnAr: [
+          'إدارة مكاتب الاستقبال وتقديم تجربة ترحيب احترافية',
+          'استقبال الزوار وتوجيههم وتنظيم تصاريح الزيارة',
+          'إدارة البريد والطرود الواردة والصادرة وتسليمها بدقة',
+          'تنسيق خدمات الكونسيرج وبلاغات المراجعين'
+        ],
+        lessonsCount: 4
+      },
+      {
+        id: 'sys-13', num: 13, track: 'soft',
+        btnAr: 'مواقف السيارات', btnEn: 'Parking Management',
+        levelAr: 'مبتدئ - متوسط', levelEn: 'Beginner - Intermediate',
+        durationAr: '50 د', durationEn: '50m',
+        titleAr: 'إدارة مواقف السيارات', titleEn: 'Parking Management',
+        descAr: 'تنظيم حركة المركبات وخدمات صف السيارات.',
+        descEn: 'Organizing vehicle movement and parking/valet services.',
+        learnAr: [
+          'تنظيم حركة المركبات وضمان انسيابية الدخول والخروج',
+          'تنظيم خدمات صف السيارات وتوزيع المسارات والمواقف',
+          'تطبيق قواعد السلامة واللوحات الإرشادية داخل المواقف',
+          'التنسيق مع أنظمة البوابات والمراقبة والتهوية'
+        ],
+        lessonsCount: 4
+      }
+    ];
+
+    function getCompletedSteps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCompletedSteps(steps) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(steps));
+      } catch {}
+    }
+
+    function getSystemCompletedCount(sys, completedList) {
+      let count = 0;
+      for (let i = 1; i <= sys.lessonsCount; i++) {
+        if (completedList.includes(`${sys.id}-l${i}`)) count++;
+      }
+      return count;
+    }
+
+    function updateAllProgress() {
+      const completed = getCompletedSteps();
+      const totalLessons = systemsData.reduce((acc, s) => acc + s.lessonsCount, 0);
+      const doneLessons = completed.filter(key => {
+        const [sysId, lPart] = key.split('-l');
+        const sys = systemsData.find(s => s.id === sysId);
+        const idx = Number(lPart);
+        return sys && idx >= 1 && idx <= sys.lessonsCount;
+      }).length;
+
+      const overallPct = totalLessons > 0 ? Math.round((doneLessons / totalLessons) * 100) : 0;
+
+      document.getElementById('coursesCount').textContent = systemsData.length;
+      document.getElementById('lessonsCount').textContent = totalLessons;
+      document.getElementById('overallProgressText').textContent = `${doneLessons} / ${totalLessons} (${overallPct}%)`;
+      document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
+      document.getElementById('percentBadge').textContent = `${overallPct}%`;
+
+      systemsData.forEach(sys => {
+        const doneInSys = getSystemCompletedCount(sys, completed);
+        const sysPct = Math.round((doneInSys / sys.lessonsCount) * 100);
+        const counterEl = document.getElementById(`counter-${sys.id}`);
+        const barEl = document.getElementById(`bar-${sys.id}`);
+        if (counterEl) counterEl.textContent = `${doneInSys} / ${sys.lessonsCount}`;
+        if (barEl) barEl.style.width = `${sysPct}%`;
+      });
+    }
+
+    function toggleStep(stepKey, checked) {
+      let list = getCompletedSteps();
+      if (checked) {
+        if (!list.includes(stepKey)) list.push(stepKey);
+      } else {
+        list = list.filter(k => k !== stepKey);
+      }
+      saveCompletedSteps(list);
+      updateAllProgress();
+    }
+
+    function startCourse(sysId) {
+      const sys = systemsData.find(s => s.id === sysId);
+      if (!sys) return;
+      let list = getCompletedSteps();
+      const firstKey = `${sys.id}-l1`;
+      if (!list.includes(firstKey)) {
+        list.push(firstKey);
+        saveCompletedSteps(list);
+      }
+      const box = document.getElementById(`syllabus-${sys.id}`);
+      if (box) box.classList.add('open');
+      const chk = document.getElementById(`chk-${firstKey}`);
+      if (chk) chk.checked = true;
+      updateAllProgress();
+    }
+
+    function toggleSyllabus(sysId) {
+      const box = document.getElementById(`syllabus-${sys.id}`);
+      if (box) box.classList.toggle('open');
+    }
+
+    function renderTrackButtons() {
+      const hardRow = document.getElementById('hardTrackButtons');
+      const softRow = document.getElementById('softTrackButtons');
+      hardRow.innerHTML = '';
+      softRow.innerHTML = '';
+
+      systemsData.forEach(sys => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'track-nav-btn';
+        btn.textContent = `${sys.num}. ${currentLang === 'ar' ? sys.btnAr : sys.btnEn}`;
+        btn.onclick = () => jumpToSystem(sys.id);
+        if (sys.track === 'hard') hardRow.appendChild(btn);
+        else softRow.appendChild(btn);
+      });
+    }
+
+    function renderSystemCards() {
+      const hardContainer = document.getElementById('hardCardsContainer');
+      const softContainer = document.getElementById('softCardsContainer');
+      hardContainer.innerHTML = '';
+      softContainer.innerHTML = '';
+
+      const completed = getCompletedSteps();
+      const isAr = currentLang === 'ar';
+
+      systemsData.forEach(sys => {
+        const doneInSys = getSystemCompletedCount(sys, completed);
+        const sysPct = Math.round((doneInSys / sys.lessonsCount) * 100);
+
+        const card = document.createElement('article');
+        card.className = 'system-course-card';
+        card.id = sys.id;
+
+        const learnItemsHtml = sys.learnAr
+          .map(itemText => `<li>${itemText}</li>`)
+          .join('');
+
+        let stepsHtml = '';
+        for (let i = 1; i <= sys.lessonsCount; i++) {
+          const stepKey = `${sys.id}-l${i}`;
+          const isChecked = completed.includes(stepKey);
+          stepsHtml += `
+            <label class="syllabus-step-row">
+              <span>${isAr ? `الدرس ${i}: ${sys.learnAr[i - 1] || sys.btnAr}` : `Lesson ${i}: ${sys.btnEn}`}</span>
+              <input type="checkbox" class="step-check" id="chk-${stepKey}" ${isChecked ? 'checked' : ''} onchange="toggleStep('${stepKey}', this.checked)" />
+            </label>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="card-top-meta">
+            <div class="pills-group">
+              <span class="meta-pill">${isAr ? sys.levelAr : sys.levelEn}</span>
+              <span class="meta-pill">${isAr ? sys.durationAr : sys.durationEn}</span>
+              <span class="meta-pill">${sys.track === 'hard' ? (isAr ? 'خدمات صلبة' : 'Hard') : (isAr ? 'خدمات ناعمة' : 'Soft')}</span>
+            </div>
+            <div class="system-num-box">${sys.num}</div>
+          </div>
+
+          <h3 class="system-card-title">${isAr ? sys.titleAr : sys.titleEn}</h3>
+          <p class="system-card-desc">${isAr ? sys.descAr : sys.descEn}</p>
+
+          <div class="learn-heading">${isAr ? 'ماذا ستتعلم' : 'What You Will Learn'}</div>
+          <ul class="learn-list">${learnItemsHtml}</ul>
+
+          <div class="lessons-counter-row">
+            <span id="counter-${sys.id}">${doneInSys} / ${sys.lessonsCount}</span>
+            <span>${isAr ? 'درس' : 'Lessons'}</span>
+          </div>
+          <div class="card-progress-track">
+            <div class="card-progress-fill" id="bar-${sys.id}" style="width:${sysPct}%"></div>
+          </div>
+
+          <div class="card-actions-grid">
+            <button class="card-action-btn btn-start-course" type="button" onclick="startCourse('${sys.id}')">
+              ${isAr ? 'ابدأ الدورة' : 'Start Course'}
+            </button>
+            <button class="card-action-btn btn-course-page" type="button" onclick="toggleSyllabus('${sys.id}')">
+              ${isAr ? 'صفحة الدورة' : 'Course Page'}
+            </button>
+            <button class="card-action-btn btn-show-content" type="button" onclick="toggleSyllabus('${sys.id}')">
+              ${isAr ? 'عرض المحتوى' : 'View Content'}
+            </button>
+          </div>
+
+          <div class="collapsible-syllabus" id="syllabus-${sys.id}">
+            ${stepsHtml}
+          </div>
+        `;
+
+        if (sys.track === 'hard') hardContainer.appendChild(card);
+        else softContainer.appendChild(card);
+      });
+
+      applyCourseSearch();
+    }
+
+    function applyCourseSearch() {
+      const input = document.getElementById('courseSearchInput');
+      const query = (input ? input.value : '').trim().toLowerCase();
+
+      let visibleHard = 0;
+      let visibleSoft = 0;
+
+      systemsData.forEach(sys => {
+        const card = document.getElementById(sys.id);
+        if (!card) return;
+        const hay = `${sys.num} ${sys.titleAr} ${sys.titleEn} ${sys.descAr} ${sys.descEn} ${sys.learnAr.join(' ')}`.toLowerCase();
+        const match = !query || hay.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) {
+          if (sys.track === 'hard') visibleHard++;
+          else visibleSoft++;
+        }
+      });
+
+      document.getElementById('hardBanner').style.display = visibleHard > 0 ? '' : 'none';
+      document.getElementById('softBanner').style.display = visibleSoft > 0 ? '' : 'none';
+      document.getElementById('emptySearchMsg').style.display =
+        (visibleHard + visibleSoft) === 0 ? 'block' : 'none';
+    }
+
+    function clearCourseSearch() {
+      const input = document.getElementById('courseSearchInput');
+      if (input) input.value = '';
+      applyCourseSearch();
+    }
+
+    function jumpToSystem(sysId) {
+      clearCourseSearch();
+      document.querySelectorAll('.sub-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.sys === sysId);
+      });
+      document.querySelectorAll('.system-course-card').forEach(c => {
+        c.classList.remove('highlighted');
+      });
+      const targetCard = document.getElementById(sysId);
+      if (targetCard) {
+        targetCard.classList.add('highlighted');
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => targetCard.classList.remove('highlighted'), 2200);
+      }
+    }
+
+    function scrollToEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setActiveNav(el, targetId) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      el.classList.add('active');
+      scrollToEl(targetId);
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      const isAr = currentLang === 'ar';
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.title = isAr ? 'أكاديمية سيجما لإدارة المرافق' : 'Sigma Facilities Management Academy';
+
+      document.getElementById('langToggleBtn').textContent = isAr ? 'English' : 'العربية';
+      document.getElementById('brandTitle').textContent = isAr
+        ? 'أكاديمية سيجما لإدارة المرافق'
+        : 'Sigma FM Academy';
+      document.getElementById('salawatText').textContent = isAr
+        ? 'صلّ على النبي ﷺ وذكّر غيرك ♥'
+        : 'Send peace upon the Prophet ﷺ ♥';
+      document.getElementById('ytChannelName').textContent = isAr
+        ? 'قناة معجزة القرآن الكريم'
+        : 'Quran Miracle Channel';
+
+      document.getElementById('heroTitle').innerHTML = isAr
+        ? '<span class="highlight-fm">أكاديمية سيجما لإدارة المرافق</span>'
+        : '<span class="highlight-fm">Sigma Facilities Management Academy</span>';
+
+      document.getElementById('heroSubtitle').textContent = isAr
+        ? 'دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة.'
+        : 'Comprehensive practical training guide for professional facilities management across hard & soft services.';
+
+      document.getElementById('hardMainLabel').textContent = isAr ? 'الخدمات الصلبة' : 'Hard Services';
+      document.getElementById('softMainLabel').textContent = isAr ? 'الخدمات الناعمة' : 'Soft Services';
+      document.getElementById('hardSubLabel').textContent = isAr ? 'أقسام التدريب (الخدمات الصلبة):' : 'Hard Training Sections:';
+      document.getElementById('softSubLabel').textContent = isAr ? 'أقسام التدريب (الخدمات الناعمة):' : 'Soft Training Sections:';
+      document.getElementById('ctaStripTitle').textContent = isAr ? 'عرض الدورات التدريبية' : 'View Training Courses';
+      document.getElementById('ctaStripBadge').textContent = isAr ? 'استعراض الأقسام ↓' : 'Browse Sections ↓';
+
+      document.getElementById('coursesLabel').textContent = isAr ? 'دورة' : 'Courses';
+      document.getElementById('lessonsLabel').textContent = isAr ? 'درس' : 'Lessons';
+      document.getElementById('overallProgressTitle').textContent = isAr ? 'تقدمك العام' : 'Overall Progress';
+      document.getElementById('deviceSavedNote').textContent = isAr
+        ? 'التقدم محفوظ على جهازك.'
+        : 'Progress is saved on your device.';
+
+      document.getElementById('coursesSectionTitle').textContent = isAr ? 'الدورات التدريبية' : 'Training Courses';
+      document.getElementById('coursesSectionHint').textContent = isAr
+        ? 'اختر نظاماً أو قسماً للانتقال مباشرة إلى بطاقته التدريبية'
+        : 'Select a system or section to jump to its course card';
+      document.getElementById('courseSearchInput').placeholder = isAr
+        ? 'ابحث عن نظام أو قسم (مثال: التكييف، الكهرباء، النظافة، الأمن...)'
+        : 'Search a system or section (e.g. HVAC, Electrical, Cleaning, Security...)';
+      document.getElementById('clearSearchBtn').textContent = isAr ? 'مسح' : 'Clear';
+
+      document.getElementById('hardTrackBadge').textContent = isAr ? '⚙️ الخدمات الصلبة' : '⚙️ Hard Services';
+      document.getElementById('softTrackBadge').textContent = isAr ? '🏢 الخدمات الناعمة' : '🏢 Soft Services';
+
+      document.getElementById('hardBanner').innerHTML = `
+        <span class="banner-single-line">${isAr ? 'الخدمات الصلبة — الأنظمة (1 إلى 6)' : 'Hard Services — Systems (1 to 6)'}</span>
+        <span class="banner-count-tag">${isAr ? '6 أنظمة' : '6 Systems'}</span>
+      `;
+      document.getElementById('softBanner').innerHTML = `
+        <span class="banner-single-line">${isAr ? 'أبرز أنواع الخدمات الناعمة — الأقسام (7 إلى 13)' : 'Key Soft Services — Sections (7 to 13)'}</span>
+        <span class="banner-count-tag">${isAr ? '7 أقسام' : '7 Sections'}</span>
+      `;
+      document.getElementById('emptySearchMsg').textContent = isAr
+        ? 'لا توجد نتائج مطابقة لبحثك حالياً.'
+        : 'No matching results found.';
+
+      document.getElementById('navCourses').textContent = isAr ? 'الدورات' : 'Courses';
+      document.getElementById('navPaths').textContent = isAr ? 'المسارات' : 'Paths';
+      document.getElementById('navCalcs').textContent = isAr ? 'الحاسبات' : 'Calculators';
+      document.getElementById('navResources').textContent = isAr ? 'الموارد' : 'Resources';
+
+      renderTrackButtons();
+      renderSystemCards();
+      updateAllProgress();
+    });
+
+    renderTrackButtons();
+    renderSystemCards();
+    updateAllProgress();
+  </script>
+</body>
+</html>
