@@ -1,2 +1,2 @@
-# Sigma-MEP-Academy-
+# Sigma-MEP-Academy
 MEP Learning Academy 
