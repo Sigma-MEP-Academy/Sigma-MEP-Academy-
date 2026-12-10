@@ -1,0 +1,1992 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>سيجما لإدارة المرافق — Sigma Facility Management Academy</title>
+<style>
+:root,
+[data-theme="night"]{
+  --bg:#06111f;
+  --panel:#0d2038;
+  --panel2:#112945;
+  --card-dark:#0b1322;
+  --input-bg:#070d18;
+  --line:#24415f;
+  --text:#eaf3ff;
+  --muted:#b4c9df;
+  --cyan:#45d6e8;
+  --gold:#f5b727;
+  --border-gold:rgba(245,183,39,0.55);
+  --green:#55d69e;
+  --amber:#ffbe55;
+  --topbar-bg:rgba(7,20,38,0.95);
+  --body-grad:radial-gradient(ellipse at 80% -10%,#12385a 0,transparent 45%),var(--bg);
+  --hero-grad:linear-gradient(135deg,rgba(17,41,69,0.92),rgba(11,19,34,0.96));
+  --row-bg:rgba(15,23,42,0.75);
+}
+
+[data-theme="day"]{
+  --bg:#fbf9f5;
+  --panel:#ffffff;
+  --panel2:#f6efe2;
+  --card-dark:#ffffff;
+  --input-bg:#f8f5ef;
+  --line:rgba(20,27,36,0.14);
+  --text:#141b24;
+  --muted:#475569;
+  --cyan:#0e7490;
+  --gold:#d98a00;
+  --border-gold:rgba(217,138,0,0.48);
+  --green:#0f9d68;
+  --amber:#d97706;
+  --topbar-bg:rgba(251,249,245,0.95);
+  --body-grad:radial-gradient(ellipse at 80% -10%,rgba(229,154,0,0.12) 0,transparent 45%),var(--bg);
+  --hero-grad:linear-gradient(135deg,#ffffff,#f6efe2);
+  --row-bg:#f8f5ef;
+}
+
+[data-theme="slate"]{
+  --bg:#0f172a;
+  --panel:#162033;
+  --panel2:#1e293b;
+  --card-dark:#111b2e;
+  --input-bg:#0b1220;
+  --line:rgba(148,163,184,0.22);
+  --text:#f1f5f9;
+  --muted:#cbd5e1;
+  --cyan:#38bdf8;
+  --gold:#f59e0b;
+  --border-gold:rgba(245,158,11,0.52);
+  --green:#34d399;
+  --amber:#fbbf24;
+  --topbar-bg:rgba(15,23,42,0.95);
+  --body-grad:radial-gradient(ellipse at 80% -10%,rgba(56,189,248,0.12) 0,transparent 45%),var(--bg);
+  --hero-grad:linear-gradient(135deg,#162033,#0f172a);
+  --row-bg:#162238;
+}
+
+*{box-sizing:border-box;transition:background-color 0.22s ease,color 0.22s ease,border-color 0.22s ease}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  padding-top:86px;
+  padding-bottom:84px;
+  background:var(--body-grad);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.72;
+}
+
+/* Sticky 2-line Top Bar */
+.sticky-topbar{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:8px 16px;
+}
+.topbar-inner{
+  max-width:1120px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand-block .line1{
+  font-weight:900;
+  font-size:1.05rem;
+  color:var(--text);
+  line-height:1.25;
+}
+.brand-block .line2{
+  font-size:.82rem;
+  color:var(--cyan);
+  font-weight:700;
+  line-height:1.25;
+}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-lang,.btn-small,.btn-theme{
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:6px 12px;
+  font-weight:800;
+  font-size:.85rem;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:34px;
+}
+.btn-theme{
+  color:var(--gold);
+  padding:6px 10px;
+}
+.btn-lang:hover,.btn-small:hover,.btn-theme:hover{border-color:var(--gold);color:var(--gold)}
+
+.container{max-width:1120px;margin:0 auto;padding:18px 16px}
+.hero{
+  background:var(--hero-grad);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:20px;
+}
+.hero h1{margin:0 0 8px;font-size:clamp(1.4rem,3vw,2rem);font-weight:900}
+.hero p{margin:0 0 14px;color:var(--muted)}
+
+.search-progress-row{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:12px;
+  align-items:center;
+}
+.search-input{
+  width:100%;
+  background:var(--input-bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 14px;
+  font-size:.98rem;
+  outline:none;
+}
+.search-input:focus{border-color:var(--cyan)}
+.progress-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 14px;
+}
+.progress-meta{display:flex;justify-content:space-between;font-size:.86rem;font-weight:800;margin-bottom:6px}
+.progress-bar{height:8px;background:var(--input-bg);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .25s}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:16px;
+  margin-bottom:22px;
+}
+.service-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+}
+.service-box h2{margin:0 0 8px;font-size:1.18rem;color:var(--cyan)}
+.service-box p{margin:0;color:var(--muted);font-size:.94rem}
+
+.courses-section{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:22px;
+}
+.section-head-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.section-head-row h2{margin:0;font-size:1.25rem}
+.courses-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:10px;
+}
+.course-item{
+  background:var(--card-dark);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 13px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+.course-item .c-title{font-size:.9rem;font-weight:800;line-height:1.4}
+.course-item .c-cat{font-size:.76rem;color:var(--muted)}
+.course-item input[type="checkbox"]{accent-color:var(--green);width:17px;height:17px;cursor:pointer;flex-shrink:0;margin-top:2px}
+
+/* Calculators Section (#calculatorsSection) matching attached images */
+.calc-wrapper{max-width:780px;margin:0 auto 28px}
+.calc-page-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.calc-page-header .icon-box{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(245,183,39,0.14);
+  border:1px solid var(--border-gold);
+  display:grid;place-items:center;
+  color:var(--gold);font-size:1.25rem;flex-shrink:0;
+}
+.calc-page-header h2{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);font-weight:900;line-height:1.25}
+
+.summary-box{
+  background:var(--card-dark);
+  border:1.5px solid var(--border-gold);
+  border-radius:18px;
+  padding:18px 20px;
+  margin-bottom:16px;
+}
+.summary-head{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:900;font-size:1.1rem;margin-bottom:8px}
+.summary-box p{margin:0;color:var(--text);font-size:.98rem;line-height:1.78}
+
+.section-card{
+  background:var(--card-dark);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 20px;
+  margin-bottom:16px;
+}
+.card-title{display:flex;align-items:center;gap:8px;font-size:1.25rem;font-weight:900;margin:0 0 14px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-weight:800;font-size:.98rem;color:var(--text);margin-bottom:6px}
+.form-control{
+  width:100%;
+  background:var(--input-bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 14px;
+  font-size:1rem;
+  font-weight:600;
+  outline:none;
+}
+.form-control:focus{border-color:var(--gold)}
+
+.result-highlight{
+  background:rgba(245,183,39,0.08);
+  border:1.5px solid var(--border-gold);
+  border-radius:14px;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.result-highlight .res-label strong{display:block;font-size:1.08rem;font-weight:900}
+.result-highlight .res-label span{color:var(--gold);font-size:.88rem;font-weight:800}
+.result-highlight .res-val{text-align:left;color:var(--gold);font-weight:900;line-height:1.15}
+.result-highlight .res-val .num-big{font-size:1.6rem;display:block}
+.result-highlight .res-val .unit-sub{font-size:.98rem}
+
+.result-row{
+  background:var(--row-bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:8px;
+}
+.result-row .r-name{font-weight:800;font-size:.96rem;color:var(--text)}
+.result-row .r-val{font-weight:900;font-size:1.12rem;color:var(--text);direction:ltr;text-align:left}
+
+.helper-note{color:var(--muted);font-size:.92rem;margin:10px 0 14px}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.btn-gold-outline{
+  background:rgba(245,183,39,0.09);
+  border:1.5px solid var(--gold);
+  color:var(--text);
+  border-radius:12px;
+  padding:10px 12px;
+  font-weight:850;font-size:.94rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  cursor:pointer;
+}
+.btn-gold-outline:hover{background:rgba(245,183,39,0.18)}
+.plans-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:850;text-decoration:none}
+
+.formula-box{
+  background:var(--input-bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  margin:8px 0 12px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:.98rem;
+  color:var(--text);
+  text-align:center;
+  direction:ltr;
+}
+
+.faq-item{
+  background:var(--row-bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin-bottom:8px;
+  overflow:hidden;
+}
+.faq-item summary{
+  padding:12px 14px;
+  font-weight:850;
+  font-size:.96rem;
+  cursor:pointer;
+  list-style:none;
+  display:flex;align-items:center;gap:8px;
+}
+.faq-item summary::before{content:"◀";color:var(--gold);font-size:.8rem}
+.faq-item[open] summary::before{content:"▼"}
+.faq-item .faq-body{padding:10px 14px 12px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+
+/* Other Calculators Grid ("حاسبات أخرى") */
+.other-calcs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:10px;
+}
+.other-calc-btn{
+  background:var(--row-bg);
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:12px;
+  padding:11px 13px;
+  font-weight:800;
+  font-size:.9rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  text-align:start;
+  transition:.15s;
+}
+.other-calc-btn:hover,.other-calc-btn.active{
+  border-color:var(--gold);
+  background:rgba(245,183,39,0.12);
+  color:var(--gold);
+}
+
+/* Solar Workshop & Resources Box */
+.solar-workshop-steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.solar-step-card{
+  background:var(--row-bg);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+}
+.solar-step-card h4{margin:0 0 6px;color:var(--gold);font-size:1rem}
+.solar-step-card p{margin:0;color:var(--muted);font-size:.89rem}
+
+/* Saved History List */
+.saved-item{
+  background:var(--input-bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:.88rem;
+}
+.btn-del{
+  background:transparent;
+  border:1px solid rgba(255,124,134,0.5);
+  color:#e11d48;
+  border-radius:8px;
+  padding:4px 9px;
+  font-size:.8rem;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* 4-Box Page Exit Section */
+.exit-4box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+.exit-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+}
+.exit-box h3{margin:0 0 6px;font-size:1rem;color:var(--gold)}
+.exit-box p{margin:0;font-size:.88rem;color:var(--muted)}
+
+/* Bottom Navigation Bar */
+.bottom-nav{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  z-index:100;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding:8px 12px;
+}
+.bottom-nav-inner{
+  max-width:780px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.nav-btn{
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 6px;
+  font-weight:850;
+  font-size:.86rem;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+.nav-btn.primary{
+  background:linear-gradient(120deg,#147b9b,#1d9caa);
+  border-color:transparent;
+  color:#fff;
+}
+
+@media (max-width:700px){
+  .search-progress-row{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff;color:#000;padding:10px}
+  .sticky-topbar,.bottom-nav,.action-row,.plans-link,.other-calcs-grid,.btn-del,.search-progress-row{display:none!important}
+  .summary-box,.section-card,.result-highlight,.result-row,.formula-box,.faq-item,.service-box,.courses-section,.exit-box{
+    background:#fff!important;color:#000!important;border-color:#999!important;box-shadow:none!important
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- شريط ثابت علوي من سطرين: زر الإضاءة بجانب زر اللغة -->
+<header class="sticky-topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <div class="line1" id="ui_brand_l1">سيجما لإدارة المرافق</div>
+      <div class="line2" id="ui_brand_l2">Sigma Facility Management Academy — تشغيل وصيانة المرافق والأنظمة الكهروميكانيكية</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-theme" type="button" id="themeToggleBtn" onclick="cycleTheme()" aria-label="تبديل وضع الإضاءة" title="تبديل وضع الإضاءة">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+      <button class="btn-lang" type="button" id="toggleLangBtn" onclick="toggleLanguage()">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="topSection">
+    <h1 id="ui_hero_h1">أكاديمية سيجما لإدارة المرافق والتشغيل والصيانة</h1>
+    <p id="ui_hero_p">منصة تطبيقية تجمع مسارات التدريب الـ 13، ومعايير الهارد سيرفس والسوفت سيرفس، وحاسبات المرافق الهندسية التفاعلية الفورية، وورشة الطاقة الشمسية.</p>
+    <div class="search-progress-row">
+      <input id="courseSearchInput" class="search-input" type="search" placeholder="ابحث في الدورات الـ 13 أو الأقسام..." oninput="filterCourses()">
+      <div class="progress-card">
+        <div class="progress-meta">
+          <span id="ui_prog_label">تقدم إتمام الدورات (13 دورة)</span>
+          <span id="progressText">0 / 13 (0%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الهارد سيرفس والسوفت سيرفس -->
+  <section class="service-grid" id="servicesSection">
+    <div class="service-box">
+      <h2 id="ui_hard_title">🔧 الهارد سيرفس (Hard Services)</h2>
+      <p id="ui_hard_desc">صيانة وتشغيل الأنظمة الكهربائية (المحولات، القواطع، المولدات، UPS، تحسين معامل القدرة)، التكييف والتهوية (HVAC)، السباكة والمضخات، وأنظمة الإنذار والإطفاء.</p>
+    </div>
+    <div class="service-box">
+      <h2 id="ui_soft_title">🧹 السوفت سيرفس (Soft Services)</h2>
+      <p id="ui_soft_desc">إدارة خدمات النظافة والتعقيم، الأمن والسلامة الميدانية، تنسيق الحدائق، إدارة النفايات، الضيافة والاستقبال، ومراقبة اتفاقيات مستوى الخدمة (SLA) وتجربة المستفيدين.</p>
+    </div>
+  </section>
+
+  <!-- الدورات الـ 13 -->
+  <section class="courses-section" id="coursesSection">
+    <div class="section-head-row">
+      <h2 id="ui_courses_h2">📚 مسارات ودورات إدارة المرافق (13 دورة)</h2>
+      <button class="btn-small" type="button" onclick="resetCourseProgress()" id="ui_reset_prog">إعادة ضبط التقدم</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </section>
+
+  <!-- قسم الحاسبات الهندسية للمرافق (#calculatorsSection) -->
+  <section id="calculatorsSection" class="calc-wrapper">
+    <div class="calc-page-header">
+      <div class="icon-box" id="calcMainIcon">📈</div>
+      <h2 id="calcMainTitle">حاسبة تحسين معامل القدرة (مكثفات التعويض)</h2>
+    </div>
+
+    <!-- 1. ملخص باختصار -->
+    <div class="summary-box">
+      <div class="summary-head" id="calcSummaryHead">✓ باختصار</div>
+      <p id="calcSummaryText">تساوي قدرة المكثفات المطلوبة القدرة الفعّالة مضروبة في الفرق بين ظل زاوية الطور قبل التحسين وبعده. فمثلاً، حمل 50 كيلوواط يُرفع معامل قدرته من 0.75 إلى 0.95 يحتاج نحو 27.7 كيلوفار.</p>
+    </div>
+
+    <!-- 2. الحاسبة التفاعلية -->
+    <div class="section-card">
+      <h3 class="card-title" id="calcCardTitle">🧮 الحاسبة</h3>
+      <div id="calcDynamicInputs"></div>
+      <div id="calcDynamicOutputs"></div>
+      <p class="helper-note" id="calcHelperNote">يجب أن تكون المكثفات مخصصة لتحسين معامل القدرة، وبجهد تشغيل مناسب.</p>
+
+      <div class="action-row">
+        <button class="btn-gold-outline" type="button" onclick="saveCurrentCalc()" id="btnSaveCalc">💾 حفظ الحساب</button>
+        <button class="btn-gold-outline" type="button" onclick="window.print()" id="btnPrintPdf">📄 تقرير PDF</button>
+      </div>
+      <a class="plans-link" href="#savedResultsCard" id="plansLinkBtn">★ الخطط وسجل النتائج</a>
+    </div>
+
+    <!-- 3. طريقة الحساب / المعادلات -->
+    <div class="section-card">
+      <h3 class="card-title" id="calcFormulaTitle">📐 طريقة الحساب</h3>
+      <p class="helper-note" id="calcFormulaIntro" style="margin-top:0">قدرة المكثفات المطلوبة وسعة المكثف في أنظمة الطور الواحد والثلاثي:</p>
+      <div id="calcFormulaList"></div>
+      <p class="helper-note" id="calcFormulaOutro" style="margin-bottom:0">يحتاج توصيل دلتا سعةً أقل بثلاث مرات من توصيل النجمة للقدرة نفسها، ولذلك هو الأكثر شيوعاً.</p>
+    </div>
+
+    <!-- 4. مثال تطبيقي -->
+    <div class="section-card">
+      <h3 class="card-title" id="calcExampleTitle">📝 مثال</h3>
+      <p class="helper-note" id="calcExampleText" style="margin:0">حمل 50 كيلوواط على 400 فولت و 50 هرتز، يُرفع معامل قدرته من 0.75 إلى 0.95: قدرة المكثفات نحو 27.7 كيلوفار، وسعة كل مكثف بتوصيل دلتا نحو 184 ميكروفاراد.</p>
+    </div>
+
+    <!-- 5. أسئلة شائعة -->
+    <div class="section-card">
+      <h3 class="card-title" id="calcFaqTitle">❓ أسئلة شائعة</h3>
+      <div id="calcFaqList"></div>
+    </div>
+
+    <!-- 6. أزرار فتح الحاسبات التفاعلية -->
+    <div class="section-card" id="otherCalculatorsBox">
+      <h3 class="card-title" id="otherCalcsTitle">🧮 حاسبات أخرى — فتح الحاسبات التفاعلية</h3>
+      <p class="helper-note" id="otherCalcsDesc" style="margin-top:0">اختر أي حاسبة لفتحها فوراً في نافذة الحساب أعلاه وتحديث النتائج لحظياً عند إدخال القيم:</p>
+      <div class="other-calcs-grid" id="otherCalcsGrid"></div>
+    </div>
+
+    <!-- 7. الموارد: الورشة الهندسية لتركيب الألواح الشمسية -->
+    <div class="section-card" id="solarWorkshopSection">
+      <div class="section-head-row" style="margin-bottom:8px">
+        <h3 class="card-title" style="margin:0" id="solarWorkshopTitle">☀️ الموارد — الورشة الهندسية لتركيب الألواح الشمسية (Solar PV Workshop)</h3>
+        <button class="btn-small" type="button" onclick="selectCalculator('solar', true)" id="btnOpenSolarCalc">فتح حاسبة الطاقة الشمسية</button>
+      </div>
+      <p class="helper-note" id="solarWorkshopDesc" style="margin-top:0">دليل عملي وموارد مرجعية لتصميم وتركيب أنظمة الألواح الشمسية للمرافق والمباني، من حصر الأحمال حتى التشغيل والاختبار:</p>
+      <div class="solar-workshop-steps" id="solarWorkshopGrid"></div>
+    </div>
+
+    <!-- 8. سجل النتائج المحفوظة محلياً -->
+    <div class="section-card" id="savedResultsCard">
+      <div class="section-head-row" style="margin-bottom:10px">
+        <h3 class="card-title" style="margin:0" id="savedTitle">💾 سجل النتائج المحفوظة (localStorage)</h3>
+        <button class="btn-del" type="button" onclick="clearSavedResults()" id="btnClearSaved">مسح السجل</button>
+      </div>
+      <div id="savedResultsList"></div>
+    </div>
+  </section>
+
+  <!-- مخرج الصفحة: أربع خانات -->
+  <section class="exit-4box" id="exitSection">
+    <div class="exit-box">
+      <h3 id="exit1_h">1. الجاهزية التشغيلية</h3>
+      <p id="exit1_p">تطبيق قوائم الفحص الوقائي والصيانة التصحيحية لضمان استمرارية المرافق دون توقف مفاجئ.</p>
+    </div>
+    <div class="exit-box">
+      <h3 id="exit2_h">2. كفاءة الطاقة والأحمال</h3>
+      <p id="exit2_p">موازنة الأحمال، تحسين معامل القدرة، تقليل هبوط الجهد، ورفع كفاءة المولدات والمضخات.</p>
+    </div>
+    <div class="exit-box">
+      <h3 id="exit3_h">3. السلامة والامتثال</h3>
+      <p id="exit3_p">الالتزام باشتراطات السلامة المهنية، تصاريح العمل (PTW)، ومعايير جودة الخدمات.</p>
+    </div>
+    <div class="exit-box">
+      <h3 id="exit4_h">4. التوثيق ومؤشرات الأداء</h3>
+      <p id="exit4_p">متابعة MTBF وMTTR والإتاحية وحفظ التقارير الحسابية للرجوع إليها عند المراجعة.</p>
+    </div>
+  </section>
+</main>
+
+<!-- شريط سفلي مربوط مباشرة بقسم #calculatorsSection -->
+<nav class="bottom-nav" aria-label="التنقل السفلي">
+  <div class="bottom-nav-inner">
+    <a class="nav-btn" href="#topSection" id="bnav_top">الرئيسية</a>
+    <a class="nav-btn" href="#servicesSection" id="bnav_srv">الخدمات</a>
+    <a class="nav-btn" href="#coursesSection" id="bnav_crs">الدورات (13)</a>
+    <a class="nav-btn primary" href="#calculatorsSection" id="bnav_calc">الحاسبات</a>
+  </div>
+</nav>
+
+<script>
+const COURSES_13 = [
+  {id:"c1", ar:"1. أساسيات إدارة المرافق (IFMA / CFM)", en:"1. Facility Management Fundamentals"},
+  {id:"c2", ar:"2. الصيانة الوقائية والتنبؤية (PM / PdM)", en:"2. Preventive & Predictive Maintenance"},
+  {id:"c3", ar:"3. أنظمة الجهد المنخفض والقواطع والكابلات", en:"3. LV Switchgear, Breakers & Cables"},
+  {id:"c4", ar:"4. المحولات والمولدات وUPS وتحسين PF", en:"4. Transformers, Generators, UPS & PF"},
+  {id:"c5", ar:"5. أنظمة التكييف والتهوية والداكت (HVAC)", en:"5. HVAC & Ductwork Operations"},
+  {id:"c6", ar:"6. أنظمة السباكة والمضخات والخزانات", en:"6. Plumbing, Pumps & Water Tanks"},
+  {id:"c7", ar:"7. أنظمة الإنارة وحسابات Lux", en:"7. Lighting & Lux Calculations"},
+  {id:"c8", ar:"8. السلامة المهنية وتصاريح العمل (HSE / PTW)", en:"8. Occupational Safety & PTW"},
+  {id:"c9", ar:"9. أنظمة مكافحة الحريق والإنذار", en:"9. Fire Alarm & Firefighting Systems"},
+  {id:"c10", ar:"10. إدارة السوفت سيرفس وجودة النظافة والأمن", en:"10. Soft Services, Cleaning & Security"},
+  {id:"c11", ar:"11. أنظمة CMMS ومؤشرات الأداء (KPIs)", en:"11. CMMS & Maintenance KPIs"},
+  {id:"c12", ar:"12. إدارة العقود واتفاقيات SLA والميزانيات", en:"12. SLA Contracts & OPEX Budgeting"},
+  {id:"c13", ar:"13. إدارة المشاريع والصيانة (PMP / PMOCP)", en:"13. Project & Portfolio Maintenance"}
+];
+
+const SOLAR_WORKSHOP_ITEMS = [
+  {
+    titleAr: "1. حصر الأحمال وساعات الذروة (PSH)",
+    titleEn: "1. Load Audit & Peak Sun Hours (PSH)",
+    descAr: "حساب الاستهلاك اليومي (kWh/day)، وتحديد أحمال الذروة والليلية، ومراعاة ساعات الذروة الشمسية ومعامل الأداء (PR) للموقع.",
+    descEn: "Calculate daily kWh demand, separate daytime vs. night loads, and apply local PSH and system performance ratio (PR)."
+  },
+  {
+    titleAr: "2. التوصيل توالي/توازي وتصميم المصفوفة",
+    titleEn: "2. Series/Parallel Strings & Array Design",
+    descAr: "مطابقة جهد الدائرة المفتوحة (Voc) وجهد التشغيل (Vmp) مع مدى MPPT للعاكس/المنظم، وتحديد عدد الألواح في كل سلسلة ومجموع السلاسل.",
+    descEn: "Match string Voc/Vmp across temperature limits to MPPT/controller voltage window and determine series/parallel configuration."
+  },
+  {
+    titleAr: "3. البطاريات والإنفرتر والحماية (DC/AC)",
+    titleEn: "3. Battery Bank, Inverter & DC/AC Protection",
+    descAr: "حساب سعة البطاريات (Ah) وعمق التفريغ، واختيار كابلات DC وAC وقواطع الحماية والفيوزات والعوازل والتأريض والصواعق (SPD).",
+    descEn: "Size Ah capacity and DoD, select DC/AC cables, fuses, breakers, isolators, earthing, and surge protection (SPD)."
+  },
+  {
+    titleAr: "4. التثبيت الميكانيكي والاختبار والتشغيل",
+    titleEn: "4. Mechanical Mounting, Testing & Commissioning",
+    descAr: "ضبط زاوية الميل والاتجاه ومقاومة أحمال الرياح، وفحص القطبية وجهود الدوائر وعزل الكابلات قبل التشغيل والتسليم.",
+    descEn: "Verify tilt/azimuth and wind load mounting, then check polarity, string voltages, insulation resistance, and commissioning."
+  }
+];
+
+const CALCULATORS = {
+  pfc: {
+    icon: "📈",
+    titleAr: "حاسبة تحسين معامل القدرة (مكثفات التعويض)",
+    titleEn: "Power Factor Correction Calculator (Capacitor Bank)",
+    summaryAr: "تساوي قدرة المكثفات المطلوبة القدرة الفعّالة مضروبة في الفرق بين ظل زاوية الطور قبل التحسين وبعده. فمثلاً، حمل 50 كيلوواط يُرفع معامل قدرته من 0.75 إلى 0.95 يحتاج نحو 27.7 كيلوفار.",
+    summaryEn: "Required reactive capacitor power equals active power multiplied by the difference between tan(φ1) and tan(φ2). For example, a 50 kW load improved from PF 0.75 to 0.95 needs about 27.7 kVAR.",
+    helperAr: "يجب أن تكون المكثفات مخصصة لتحسين معامل القدرة، وبجهد تشغيل مناسب.",
+    helperEn: "Capacitors must be rated for power factor correction at a suitable operating voltage.",
+    formulas: ["Qc = P × (tanφ1 - tanφ2)", "C_1ph = Qc ÷ (2πf × V²)", "C_delta = Qc ÷ (3 × 2πf × V_L²)", "C_star = Qc ÷ (2πf × V_L²)"],
+    formulaOutroAr: "يحتاج توصيل دلتا سعةً أقل بثلاث مرات من توصيل النجمة للقدرة نفسها، ولذلك هو الأكثر شيوعاً.",
+    formulaOutroEn: "Delta connection requires one-third the capacitance of Star connection for the same kVAR rating.",
+    exampleAr: "حمل 50 كيلوواط على 400 فولت و 50 هرتز، يُرفع معامل قدرته من 0.75 إلى 0.95: قدرة المكثفات نحو 27.7 كيلوفار، وسعة كل مكثف بتوصيل دلتا نحو 184 ميكروفاراد.",
+    exampleEn: "A 50 kW load at 400V, 50Hz raised from PF 0.75 to 0.95 requires ~27.7 kVAR and ~184 µF per phase in Delta.",
+    faqs: [
+      {qAr:"إلى أي قيمة يُرفع معامل القدرة؟", qEn:"What target PF is typically selected?", aAr:"غالباً يُرفع إلى نطاق 0.92 – 0.98 (مثل 0.95) لتجنب غرامات معامل القدرة المنخفض وتحرير السعة دون فرط تعويض.", aEn:"Typically 0.92–0.98 (e.g., 0.95) to avoid penalties and free capacity without over-compensation."},
+      {qAr:"ما المكثفات الأوتوماتيكية؟", qEn:"What are automatic capacitor banks?", aAr:"بنوك مكثفات مزودة بمنظم معامل قدرة (APFC) يضم ويفصل مراحل المكثفات تلقائياً حسب تغير الحمل.", aEn:"Capacitor banks controlled by an automatic PF relay that switches steps as load varies."},
+      {qAr:"هل يوفّر تحسين معامل القدرة في الاستهلاك؟", qEn:"Does PFC reduce kWh consumption?", aAr:"يخفض التيار والقدرة الظاهرية (kVA) وفواقد الكابلات والمحولات ورسوم معامل القدرة المنخفض.", aEn:"It reduces current, kVA demand, I²R line losses, and low-PF penalty charges."}
+    ],
+    inputs: [
+      {id:"kw", labelAr:"القدرة الفعّالة (kW)", labelEn:"Active Power (kW)", type:"number", val:50},
+      {id:"pf1", labelAr:"معامل القدرة الحالي", labelEn:"Current Power Factor", type:"number", val:0.75, step:"0.01"},
+      {id:"pf2", labelAr:"معامل القدرة المطلوب", labelEn:"Target Power Factor", type:"number", val:0.95, step:"0.01"},
+      {id:"sys", labelAr:"النظام", labelEn:"System", type:"select", val:"3ph", opts:[{v:"3ph",ar:"ثلاثي الطور",en:"Three-Phase"},{v:"1ph",ar:"أحادي الطور",en:"Single-Phase"}]},
+      {id:"v", labelAr:"الجهد (V) — جهد الخط في النظام الثلاثي", labelEn:"Voltage (V) — Line Voltage (3-Ph)", type:"number", val:400},
+      {id:"f", labelAr:"التردد (Hz)", labelEn:"Frequency (Hz)", type:"number", val:50}
+    ],
+    compute(d){
+      const P = Math.max(0, +d.kw || 0);
+      const pf1 = Math.min(0.99, Math.max(0.1, +d.pf1 || 0.75));
+      const pf2 = Math.min(1, Math.max(pf1 + 0.01, +d.pf2 || 0.95));
+      const V = Math.max(1, +d.v || 400);
+      const f = Math.max(1, +d.f || 50);
+      const Qc = P * (Math.tan(Math.acos(pf1)) - Math.tan(Math.acos(pf2)));
+      const mult = d.sys === "3ph" ? Math.sqrt(3) * V : V;
+      const iBefore = (P * 1000) / (mult * pf1);
+      const iAfter = (P * 1000) / (mult * pf2);
+      const w = 2 * Math.PI * f;
+      const cDelta = ((Qc * 1000) / (3 * w * V * V)) * 1e6;
+      const cStar = ((Qc * 1000) / (w * V * V)) * 1e6;
+      const pctDrop = iBefore > 0 ? ((iBefore - iAfter) / iBefore) * 100 : 0;
+      return {
+        highlight: {labelAr:"قدرة المكثفات المطلوبة", labelEn:"Required Capacitor Power", sub:"Qc", val:Qc.toFixed(2), unit:"kVAR"},
+        rows: [
+          {nameAr:"التيار قبل", nameEn:"Current Before", val:iBefore.toFixed(1)+" A"},
+          {nameAr:"التيار بعد", nameEn:"Current After", val:Math.round(iAfter)+" A ("+pctDrop.toFixed(1)+"% ↓)"},
+          {nameAr:"سعة كل مكثف (توصيل دلتا)", nameEn:"Capacitance per Phase (Delta)", val:Math.round(cDelta)+" µF"},
+          {nameAr:"سعة كل مكثف (توصيل نجمة)", nameEn:"Capacitance per Phase (Star)", val:Math.round(cStar)+" µF"}
+        ],
+        summarySummary: Qc.toFixed(2) + " kVAR"
+      };
+    }
+  },
+
+  ohm: {
+    icon: "Ω",
+    titleAr: "حاسبة قانون أوم والقدرة الكهربائية",
+    titleEn: "Ohm's Law & Electrical Power Calculator",
+    summaryAr: "تحسب القدرة الظاهرية (kVA) والفعّالة (kW) وغير الفعّالة (kVAR) والقدرة الميكانيكية (HP) والمعاوقة التقريبية لأنظمة الطور الواحد والثلاثي الطور.",
+    summaryEn: "Computes apparent power (kVA), active power (kW), reactive power (kVAR), mechanical horsepower (HP), and impedance for 1-Phase and 3-Phase systems.",
+    helperAr: "تأكد من مطابقة الجهد ومعامل القدرة لطبيعة الحمل الفعلي في اللوحة.",
+    helperEn: "Ensure voltage and power factor match the actual circuit load characteristics.",
+    formulas: ["S (kVA) = (√3 × V × I) ÷ 1000  [3-Ph]", "P (kW) = S × PF , Q (kVAR) = √(S² - P²)", "Z (Ω) = V ÷ (√3 × I)  [3-Ph]"],
+    formulaOutroAr: "في النظام أحادي الطور يُستبدل √3 بالرقم 1 في حساب التيار والقدرة الظاهرية.",
+    formulaOutroEn: "For single-phase circuits, replace √3 with 1 in current and apparent power calculations.",
+    exampleAr: "تيار 100 أمبير عند 400 فولت ثلاثي الطور بمعامل قدرة 0.85 يعطي قدرة ظاهرية نحو 69.28 kVA وقدرة فعّالة نحو 58.89 kW.",
+    exampleEn: "A 100A 3-phase load at 400V and 0.85 PF yields ~69.28 kVA apparent power and ~58.89 kW active power.",
+    faqs: [
+      {qAr:"ما الفرق بين kVA و kW؟", qEn:"What is the difference between kVA and kW?", aAr:"kVA هي القدرة الظاهرية الكلية، بينما kW هي القدرة الفعّالة المستفاد منها فعلياً في الشغل أو الحرارة.", aEn:"kVA is total apparent power; kW is active power performing real work."}
+    ],
+    inputs: [
+      {id:"sys", labelAr:"النظام", labelEn:"System", type:"select", val:"3ph", opts:[{v:"3ph",ar:"ثلاثي الطور (3-Phase)",en:"Three-Phase (3-Phase)"},{v:"1ph",ar:"أحادي الطور (1-Phase)",en:"Single-Phase (1-Phase)"}]},
+      {id:"v", labelAr:"الجهد (V)", labelEn:"Voltage (V)", type:"number", val:400},
+      {id:"i", labelAr:"التيار (A)", labelEn:"Current (A)", type:"number", val:100},
+      {id:"pf", labelAr:"معامل القدرة (PF)", labelEn:"Power Factor (PF)", type:"number", val:0.85, step:"0.01"}
+    ],
+    compute(d){
+      const V = Math.max(1, +d.v || 400);
+      const I = Math.max(0, +d.i || 0);
+      const pf = Math.min(1, Math.max(0.05, +d.pf || 0.85));
+      const k = d.sys === "3ph" ? Math.sqrt(3) : 1;
+      const kva = (k * V * I) / 1000;
+      const kw = kva * pf;
+      const kvar = Math.sqrt(Math.max(0, kva * kva - kw * kw));
+      const hp = kw / 0.746;
+      const z = I > 0 ? (V / (k * I)) : 0;
+      return {
+        highlight: {labelAr:"القدرة الظاهرية", labelEn:"Apparent Power", sub:"S", val:kva.toFixed(2), unit:"kVA"},
+        rows: [
+          {nameAr:"القدرة الفعّالة (P)", nameEn:"Active Power (P)", val:kw.toFixed(2)+" kW"},
+          {nameAr:"القدرة غير الفعّالة (Q)", nameEn:"Reactive Power (Q)", val:kvar.toFixed(2)+" kVAR"},
+          {nameAr:"القدرة الميكانيكية التقريبية", nameEn:"Approx. Mechanical Power", val:hp.toFixed(1)+" HP"},
+          {nameAr:"المعاوقة التقريبية (Z)", nameEn:"Approximate Impedance (Z)", val:z.toFixed(2)+" Ω"}
+        ],
+        summarySummary: kva.toFixed(2)+" kVA / "+kw.toFixed(2)+" kW"
+      };
+    }
+  },
+
+  cable: {
+    icon: "🔌",
+    titleAr: "حاسبة الكابل والقاطع وهبوط الجهد",
+    titleEn: "Cable, Breaker & Voltage Drop Calculator",
+    summaryAr: "تقدّر تيار الحمل ومقطع الكابل المقترح (mm²) للنحاس أو الألمنيوم ونسبة هبوط الجهد (VD%) والقاطع المقترح (A) حسب الطول والقدرة.",
+    summaryEn: "Estimates load current, suggested Cu/Al cable cross-section (mm²), voltage drop percentage (VD%), and breaker rating (A).",
+    helperAr: "الحد الإرشادي لهبوط الجهد غالباً ≤ 3% للإنارة و≤ 5% للأحمال العامة مع مراعاة تجميع الكابلات والحرارة.",
+    helperEn: "Typical voltage drop limits are ≤ 3% for lighting and ≤ 5% for general loads, subject to grouping/ambient derating.",
+    formulas: ["Ib = (P × 1000) ÷ (√3 × V × PF)  [3-Ph]", "VD% = (√3 × Ib × L × ρ × cosφ ÷ A ÷ V) × 100"],
+    formulaOutroAr: "يُختار القاطع بحيث يكون أكبر من تيار الحمل ومحمياً لمقطع الكابل المختار.",
+    formulaOutroEn: "Select a breaker rated above load current and within the cable's safe ampacity.",
+    exampleAr: "حمل 75 kW على 400V وطول 85 متر ونحاس يعطي تياراً نحو 127.3A مع اختيار مقطع مناسب وقاطع قياسي.",
+    exampleEn: "A 75 kW load at 400V over 85m in copper yields ~127.3A with recommended cable size and breaker.",
+    faqs: [
+      {qAr:"متى نكبر مقطع الكابل رغم كفاية سعة التيار؟", qEn:"When should cable size increase beyond ampacity?", aAr:"عندما يتجاوز هبوط الجهد (VD%) النسبة المسموحة بسبب طول المسار.", aEn:"When calculated voltage drop exceeds the allowable percentage due to cable length."}
+    ],
+    inputs: [
+      {id:"kw", labelAr:"قدرة الحمل (kW)", labelEn:"Load Power (kW)", type:"number", val:75},
+      {id:"v", labelAr:"الجهد (V)", labelEn:"Voltage (V)", type:"number", val:400},
+      {id:"pf", labelAr:"معامل القدرة", labelEn:"Power Factor", type:"number", val:0.85, step:"0.01"},
+      {id:"len", labelAr:"طول الكابل (متر)", labelEn:"Cable Length (m)", type:"number", val:85},
+      {id:"mat", labelAr:"معدن الموصل", labelEn:"Conductor Material", type:"select", val:"cu", opts:[{v:"cu",ar:"نحاس (Copper)",en:"Copper (Cu)"},{v:"al",ar:"ألمنيوم (Aluminum)",en:"Aluminum (Al)"}]}
+    ],
+    compute(d){
+      const P = Math.max(0, +d.kw || 0);
+      const V = Math.max(100, +d.v || 400);
+      const pf = Math.min(1, Math.max(0.2, +d.pf || 0.85));
+      const L = Math.max(1, +d.len || 85);
+      const rho = d.mat === "al" ? 0.028 : 0.0175;
+      const ib = (P * 1000) / (Math.sqrt(3) * V * pf);
+      const sizes = [16,25,35,50,70,95,120,150,185,240,300];
+      const ampsCu = [76,101,125,151,192,232,269,309,353,415,473];
+      const amps = d.mat === "al" ? ampsCu.map(a=>Math.round(a*0.78)) : ampsCu;
+      let idx = amps.findIndex(a => a >= ib * 1.15);
+      if (idx === -1) idx = sizes.length - 1;
+      let area = sizes[idx];
+      let vdPct = ((Math.sqrt(3) * ib * L * (rho / area) * pf) / V) * 100;
+      while (vdPct > 4 && idx < sizes.length - 1){
+        idx++;
+        area = sizes[idx];
+        vdPct = ((Math.sqrt(3) * ib * L * (rho / area) * pf) / V) * 100;
+      }
+      const breakers = [16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630];
+      const brk = breakers.find(b => b >= ib * 1.15) || 630;
+      return {
+        highlight: {labelAr:"مقطع الكابل المقترح", labelEn:"Suggested Cable Size", sub:"mm²", val:String(area), unit:"mm² ("+(d.mat==="cu"?"Cu":"Al")+")"},
+        rows: [
+          {nameAr:"تيار الحمل التقديري (Ib)", nameEn:"Estimated Load Current (Ib)", val:ib.toFixed(1)+" A"},
+          {nameAr:"نسبة هبوط الجهد (VD%)", nameEn:"Voltage Drop (VD%)", val:vdPct.toFixed(2)+" %"},
+          {nameAr:"القاطع المقترح", nameEn:"Suggested Breaker", val:brk+" A"}
+        ],
+        summarySummary: area+" mm² / "+brk+" A"
+      };
+    }
+  },
+
+  stardelta: {
+    icon: "▲",
+    titleAr: "حاسبة بدء تشغيل ستار / دلتا (ثلاثي الطور)",
+    titleEn: "Star-Delta Starter Calculator (3-Phase)",
+    summaryAr: "تحسب تيار المحرك المقنن وتيار البدء المباشر (DOL) وتيار البدء في حالة نجمة (Star) وضبط مرحل الحمل الزائد (Overload).",
+    summaryEn: "Calculates motor full-load current, DOL starting current, Star starting current, and overload relay setting.",
+    helperAr: "تُستخدم للمحركات ثلاثية الطور ذات الحمل الخفيف إلى المتوسط عند البدء.",
+    helperEn: "Suitable for 3-phase motors with light-to-medium starting torque.",
+    formulas: ["In = (P × 1000) ÷ (√3 × V × PF × η)", "I_DOL ≈ 6.5 × In , I_Star = I_DOL ÷ 3"],
+    formulaOutroAr: "في التوصيل النهائي دلتا يكون تيار الطور داخل الملفات مساوياً لـ 0.58 × In.",
+    formulaOutroEn: "In final Delta run, phase winding current equals 0.58 × In.",
+    exampleAr: "محرك 30 kW على 400V بمعامل قدرة 0.85 وكفاءة 0.92 يعطي تياراً مقنناً نحو 48.1A وتيار بدء نجمة نحو 104.2A.",
+    exampleEn: "A 30 kW, 400V motor (PF 0.85, eff 0.92) gives ~48.1A FLC and ~104.2A Star start current.",
+    faqs: [
+      {qAr:"ما زمن التحويل النموذجي من ستار إلى دلتا؟", qEn:"What is the typical Star-to-Delta transition time?", aAr:"غالباً من 5 إلى 12 ثانية حسب عزم القصور الذاتي للحمل ووصول سرعة المحرك لنحو 80%–85%.", aEn:"Typically 5–12 seconds until motor reaches ~80–85% speed."}
+    ],
+    inputs: [
+      {id:"kw", labelAr:"قدرة المحرك (kW)", labelEn:"Motor Power (kW)", type:"number", val:30},
+      {id:"v", labelAr:"جهد الخط (V)", labelEn:"Line Voltage (V)", type:"number", val:400},
+      {id:"pf", labelAr:"معامل القدرة", labelEn:"Power Factor", type:"number", val:0.85, step:"0.01"},
+      {id:"eff", labelAr:"الكفاءة (η)", labelEn:"Efficiency (η)", type:"number", val:0.92, step:"0.01"}
+    ],
+    compute(d){
+      const P = Math.max(0.5, +d.kw || 30);
+      const V = Math.max(100, +d.v || 400);
+      const pf = Math.min(1, Math.max(0.3, +d.pf || 0.85));
+      const eff = Math.min(1, Math.max(0.3, +d.eff || 0.92));
+      const In = (P * 1000) / (Math.sqrt(3) * V * pf * eff);
+      const Idol = 6.5 * In;
+      const Istar = Idol / 3;
+      const Iol = 0.58 * In;
+      return {
+        highlight: {labelAr:"تيار البدء في حالة نجمة", labelEn:"Star Starting Current", sub:"I_Star", val:Istar.toFixed(1), unit:"A"},
+        rows: [
+          {nameAr:"التيار المقنن (In)", nameEn:"Full Load Current (In)", val:In.toFixed(1)+" A"},
+          {nameAr:"تيار البدء المباشر (DOL ≈ 6.5×In)", nameEn:"DOL Start Current (~6.5×In)", val:Idol.toFixed(1)+" A"},
+          {nameAr:"ضبط الأوفرلود (0.58 × In)", nameEn:"Overload Setting (0.58 × In)", val:Iol.toFixed(1)+" A"}
+        ],
+        summarySummary: Istar.toFixed(1)+" A (Star)"
+      };
+    }
+  },
+
+  pipe: {
+    icon: "🚰",
+    titleAr: "حاسبة قطر الماسورة (Plumbing)",
+    titleEn: "Pipe Diameter Calculator (Plumbing)",
+    summaryAr: "تحسب القطر الداخلي النظري بالمليمتر والبوصة وتقترح المقاس القياسي بالبوصة بناءً على معدل التدفق والسرعة المستهدفة.",
+    summaryEn: "Calculates theoretical inner diameter (mm & inch) and suggests standard nominal pipe size from flow rate and velocity.",
+    helperAr: "تُستخدم لتقدير مواسير المياه والتغذية الأولية قبل التدقيق الهيدروليكي التفصيلي.",
+    helperEn: "Used for preliminary water piping sizing prior to detailed hydraulic pressure-drop analysis.",
+    formulas: ["Q (m³/s) = GPM × 0.00006309", "d (m) = √((4 × Q) ÷ (π × v))"],
+    formulaOutroAr: "زيادة السرعة عن الحدود الموصى بها ترفع الضوضاء والتآكل وهبوط الضغط.",
+    formulaOutroEn: "Higher velocities increase noise, erosion, and friction head loss.",
+    exampleAr: "معدل تدفق 30 GPM بسرعة مستهدفة 1.5 m/s يقترح مقاساً قياسياً مناسباً بالبوصة.",
+    exampleEn: "A 30 GPM flow rate at 1.5 m/s velocity suggests an appropriate nominal inch size.",
+    faqs: [
+      {qAr:"ما السرعة الشائعة لمياه التغذية في المباني؟", qEn:"What water velocity is common in building supply lines?", aAr:"غالباً بين 1.2 و 2.0 m/s لتقليل الضوضاء والمطرقة المائية.", aEn:"Typically 1.2–2.0 m/s to minimize noise and water hammer."}
+    ],
+    inputs: [
+      {id:"gpm", labelAr:"معدل التدفق (GPM)", labelEn:"Flow Rate (GPM)", type:"number", val:30},
+      {id:"vel", labelAr:"السرعة المستهدفة (m/s)", labelEn:"Target Velocity (m/s)", type:"number", val:1.5, step:"0.1"}
+    ],
+    compute(d){
+      const gpm = Math.max(0.1, +d.gpm || 30);
+      const v = Math.max(0.2, +d.vel || 1.5);
+      const qM3s = gpm * 0.0000630902;
+      const dMm = Math.sqrt((4 * qM3s) / (Math.PI * v)) * 1000;
+      const dInch = dMm / 25.4;
+      const stdInches = [0.5,0.75,1,1.25,1.5,2,2.5,3,4,6,8];
+      const rec = stdInches.find(s => s >= dInch) || 8;
+      return {
+        highlight: {labelAr:"المقاس القياسي المقترح", labelEn:"Suggested Nominal Size", sub:"Inch", val:String(rec), unit:"inch"},
+        rows: [
+          {nameAr:"القطر النظري (mm)", nameEn:"Theoretical Diameter (mm)", val:dMm.toFixed(1)+" mm"},
+          {nameAr:"القطر النظري (inch)", nameEn:"Theoretical Diameter (inch)", val:dInch.toFixed(2)+" in"}
+        ],
+        summarySummary: rec+" inch ("+dMm.toFixed(1)+" mm)"
+      };
+    }
+  },
+
+  duct: {
+    icon: "🌬️",
+    titleAr: "حاسبة مساحة وأبعاد الداكت (HVAC Duct)",
+    titleEn: "HVAC Duct Area & Dimensions Calculator",
+    summaryAr: "تحسب المساحة الحرة للداكت (ft²) والعرض المقترح للارتفاع المحدد والقطر المكافئ بناءً على CFM وسرعة الهواء FPM.",
+    summaryEn: "Calculates free duct area (ft²), suggested width for a given height, and equivalent diameter from CFM and FPM.",
+    helperAr: "يُفضّل الحفاظ على نسبة العرض إلى الارتفاع (Aspect Ratio) ضمن حدود عملية معتدلة.",
+    helperEn: "Keep duct aspect ratio moderate to control air friction and acoustic performance.",
+    formulas: ["Area (ft²) = CFM ÷ FPM", "Width (in) = (Area × 144) ÷ Height (in)", "De = 1.30 × ((a × b)^0.625 ÷ (a + b)^0.25)"],
+    formulaOutroAr: "كلما زادت سرعة الهواء قلّت أبعاد الداكت وزادت الضوضاء وهبوط الضغط.",
+    formulaOutroEn: "Higher air velocity reduces duct size while increasing noise and pressure drop.",
+    exampleAr: "تدفق 1200 CFM بسرعة 1000 FPM يعطي مساحة 1.20 ft² وعرضاً مناسباً عند ارتفاع 12 إنش.",
+    exampleEn: "1200 CFM at 1000 FPM gives 1.20 ft² area and a practical width at 12 in height.",
+    faqs: [
+      {qAr:"ما سرعة الهواء الشائعة في مجاري الهواء الرئيسية؟", qEn:"What air velocity is typical for main ducts?", aAr:"غالباً بين 800 و 1500 FPM بحسب نوع المبنى واشتراطات الصوت.", aEn:"Typically 800–1500 FPM depending on building type and noise criteria."}
+    ],
+    inputs: [
+      {id:"cfm", labelAr:"معدل تدفق الهواء (CFM)", labelEn:"Airflow Rate (CFM)", type:"number", val:1200},
+      {id:"fpm", labelAr:"السرعة المستهدفة (FPM)", labelEn:"Air Velocity (FPM)", type:"number", val:1000},
+      {id:"h", labelAr:"الارتفاع المحدد (inch)", labelEn:"Specified Height (inch)", type:"number", val:12}
+    ],
+    compute(d){
+      const cfm = Math.max(10, +d.cfm || 1200);
+      const fpm = Math.max(100, +d.fpm || 1000);
+      const h = Math.max(4, +d.h || 12);
+      const areaFt2 = cfm / fpm;
+      const wIn = (areaFt2 * 144) / h;
+      const de = 1.30 * (Math.pow(wIn * h, 0.625) / Math.pow(wIn + h, 0.25));
+      return {
+        highlight: {labelAr:"المساحة الحرة للداكت", labelEn:"Free Duct Area", sub:"Area", val:areaFt2.toFixed(2), unit:"ft²"},
+        rows: [
+          {nameAr:"العرض المقترح للارتفاع المحدد", nameEn:"Suggested Width for Height", val:wIn.toFixed(1)+" in"},
+          {nameAr:"القطر المكافئ (Equivalent Ø)", nameEn:"Equivalent Diameter", val:de.toFixed(1)+" in"}
+        ],
+        summarySummary: areaFt2.toFixed(2)+" ft² ("+wIn.toFixed(1)+"×"+h+" in)"
+      };
+    }
+  },
+
+  cooling: {
+    icon: "❄️",
+    titleAr: "حاسبة حمل التبريد التقريبي (Cooling Load)",
+    titleEn: "Approximate Cooling Load Calculator (TR / BTU)",
+    summaryAr: "تقدّر حمل التبريد التقريبي بالطن التبريدي (TR) والوحدة الحرارية البريطانية (BTU/hr) بناءً على المساحة وكثافة الحمل الحراري.",
+    summaryEn: "Estimates approximate cooling load in Tons of Refrigeration (TR) and BTU/hr from floor area and heat load density.",
+    helperAr: "تقدير مبدئي للمرافق؛ يُستكمل بحسابات الأحمال الحرارية التفصيلية للمبنى.",
+    helperEn: "Preliminary facility estimate; complement with detailed room-by-room heat gain calculations.",
+    formulas: ["BTU/hr = Area (m²) × Load Density (W/m²) × 3.412", "TR = BTU/hr ÷ 12,000"],
+    formulaOutroAr: "الطن التبريدي القياسي يساوي 12,000 BTU/hr أو نحو 3.517 kW تبريد.",
+    formulaOutroEn: "One standard Ton of Refrigeration equals 12,000 BTU/hr (~3.517 kW cooling).",
+    exampleAr: "مساحة 200 m² بكثافة حمل 120 W/m² تعطي نحو 6.8 TR.",
+    exampleEn: "200 m² at 120 W/m² gives approximately 6.8 TR.",
+    faqs: [
+      {qAr:"متى يُستخدم التقدير السريع لحمل التبريد؟", qEn:"When is quick cooling load estimation useful?", aAr:"للمراجعة الأولية وسرعة الفرز قبل إعداد حسابات الأحمال الحرارية المعتمدة.", aEn:"For rapid initial sizing and sanity checks before full load modeling."}
+    ],
+    inputs: [
+      {id:"area", labelAr:"المساحة (m²)", labelEn:"Area (m²)", type:"number", val:200},
+      {id:"wpm2", labelAr:"كثافة الحمل الحراري (W/m²)", labelEn:"Heat Load Density (W/m²)", type:"number", val:120}
+    ],
+    compute(d){
+      const area = Math.max(1, +d.area || 200);
+      const wpm2 = Math.max(10, +d.wpm2 || 120);
+      const kwTh = (area * wpm2) / 1000;
+      const btu = kwTh * 3412.14;
+      const tr = btu / 12000;
+      return {
+        highlight: {labelAr:"حمل التبريد التقريبي", labelEn:"Estimated Cooling Load", sub:"TR", val:tr.toFixed(2), unit:"TR"},
+        rows: [
+          {nameAr:"الحمل الحراري (BTU/hr)", nameEn:"Cooling Load (BTU/hr)", val:Math.round(btu).toLocaleString()+" BTU/hr"},
+          {nameAr:"القدرة الحرارية (kW)", nameEn:"Thermal Power (kW)", val:kwTh.toFixed(2)+" kW"}
+        ],
+        summarySummary: tr.toFixed(2)+" TR"
+      };
+    }
+  },
+
+  pump: {
+    icon: "💧",
+    titleAr: "حاسبة قدرة المضخة والضغط (Pump Power & Head)",
+    titleEn: "Pump Power & Head Calculator",
+    summaryAr: "تحسب القدرة الهيدروليكية وقدرة العمود المطلوبة للمضخة (kW و HP) بناءً على معدل التدفق والرفع الكلي (Head) والكفاءة.",
+    summaryEn: "Calculates hydraulic and shaft power (kW & HP) from flow rate, total head, and pump efficiency.",
+    helperAr: "الرفع الكلي (Total Head) يشمل الرفع الاستاتيكي وفواقد الاحتكاك في المواسير والمحبسات.",
+    helperEn: "Total head includes static lift plus pipe and fitting friction losses.",
+    formulas: ["P_hyd (kW) = (ρ × g × Q × H) ÷ 1000", "P_shaft (kW) = P_hyd ÷ η"],
+    formulaOutroAr: "يُفضّل اختيار قدرة محرك أعلى بهامش أمان مناسب لتفادي التحميل الزائد.",
+    formulaOutroEn: "Select motor kW with appropriate margin to avoid overload.",
+    exampleAr: "تدفق 15 L/s ورفع 25 متر وكفاءة 75% تعطي قدرة عمود نحو 4.91 kW.",
+    exampleEn: "15 L/s at 25m head and 75% efficiency yields ~4.91 kW shaft power.",
+    faqs: [
+      {qAr:"ما تأثير انخفاض كفاءة المضخة؟", qEn:"What happens if pump efficiency drops?", aAr:"ترتفع قدرة العمود المطلوبة لنفس التدفق والضغط.", aEn:"Higher shaft power is required for the same flow and head."}
+    ],
+    inputs: [
+      {id:"q", labelAr:"معدل التدفق (L/s)", labelEn:"Flow Rate (L/s)", type:"number", val:15},
+      {id:"h", labelAr:"الرفع الكلي Head (متر)", labelEn:"Total Head (m)", type:"number", val:25},
+      {id:"eff", labelAr:"كفاءة المضخة (%)", labelEn:"Pump Efficiency (%)", type:"number", val:75}
+    ],
+    compute(d){
+      const qM3s = Math.max(0.01, (+d.q || 15) / 1000);
+      const h = Math.max(0.5, +d.h || 25);
+      const eff = Math.min(98, Math.max(20, +d.eff || 75)) / 100;
+      const pHyd = (1000 * 9.81 * qM3s * h) / 1000;
+      const pShaft = pHyd / eff;
+      const hp = pShaft / 0.746;
+      return {
+        highlight: {labelAr:"قدرة العمود المطلوبة", labelEn:"Required Shaft Power", sub:"kW", val:pShaft.toFixed(2), unit:"kW"},
+        rows: [
+          {nameAr:"القدرة الهيدروليكية", nameEn:"Hydraulic Power", val:pHyd.toFixed(2)+" kW"},
+          {nameAr:"القدرة بالحصان (HP)", nameEn:"Horsepower (HP)", val:hp.toFixed(1)+" HP"}
+        ],
+        summarySummary: pShaft.toFixed(2)+" kW ("+hp.toFixed(1)+" HP)"
+      };
+    }
+  },
+
+  generator: {
+    icon: "⚡",
+    titleAr: "حاسبة قدرة المولد الكهربائي (kVA)",
+    titleEn: "Diesel Generator Sizing Calculator (kVA)",
+    summaryAr: "تحسب قدرة المولد المطلوبة (kVA) من إجمالي الأحمال الفعالة (kW) ومعامل القدرة ونسبة التحميل الموصى بها.",
+    summaryEn: "Calculates required generator rating (kVA) from active load (kW), power factor, and target loading.",
+    helperAr: "يُوصى غالباً بتشغيل المولد في حدود 70%–80% من قدرته المقننة لتعزيز الاعتمادية وتفادي الأحمال الخفيفة جداً.",
+    helperEn: "Operating around 70–80% rated load supports reliability and avoids prolonged light-load issues.",
+    formulas: ["Required kVA = Total kW ÷ (PF × Target Load Ratio)"],
+    formulaOutroAr: "يجب مراعاة تيار بدء أكبر محرك أو شيلر عند تحديد سعة المولد.",
+    formulaOutroEn: "Account for largest motor/chiller starting transient during sizing.",
+    exampleAr: "حمل 200 kW بمعامل قدرة 0.8 ونسبة تحميل 80% يقترح مولداً نحو 312.5 kVA.",
+    exampleEn: "200 kW at 0.8 PF and 80% target load suggests ~312.5 kVA.",
+    faqs: [
+      {qAr:"لماذا يُنصح بتجنب التحميل المنخفض جداً لفترات طويلة؟", qEn:"Why avoid very low generator loads long-term?", aAr:"قد يسبب ظاهرة Wet Stacking وتراكم الكربون في المحركات الديزل.", aEn:"Prolonged light loading can cause wet stacking and carbon buildup."}
+    ],
+    inputs: [
+      {id:"kw", labelAr:"إجمالي الأحمال الفعّالة (kW)", labelEn:"Total Active Load (kW)", type:"number", val:200},
+      {id:"pf", labelAr:"معامل القدرة", labelEn:"Power Factor", type:"number", val:0.8, step:"0.01"},
+      {id:"loadPct", labelAr:"نسبة التحميل المستهدفة (%)", labelEn:"Target Load (%)", type:"number", val:80}
+    ],
+    compute(d){
+      const kw = Math.max(1, +d.kw || 200);
+      const pf = Math.min(1, Math.max(0.5, +d.pf || 0.8));
+      const pct = Math.min(100, Math.max(30, +d.loadPct || 80)) / 100;
+      const kva = kw / (pf * pct);
+      return {
+        highlight: {labelAr:"قدرة المولد المقترحة", labelEn:"Suggested Generator Rating", sub:"kVA", val:kva.toFixed(1), unit:"kVA"},
+        rows: [
+          {nameAr:"القدرة الفعّالة للحمل", nameEn:"Active Load", val:kw.toFixed(1)+" kW"},
+          {nameAr:"نسبة التحميل المعتمدة", nameEn:"Applied Load Ratio", val:Math.round(pct*100)+" %"}
+        ],
+        summarySummary: kva.toFixed(1)+" kVA"
+      };
+    }
+  },
+
+  ups: {
+    icon: "🔋",
+    titleAr: "حاسبة سعة بطاريات UPS وزمن الصمود",
+    titleEn: "UPS Battery Sizing & Autonomy Calculator",
+    summaryAr: "تحسب سعة البطارية بالأمبير-ساعة (Ah) وزمن الصمود التقريبي بناءً على حمل UPS وجهد بنك البطاريات وكفاءة المحول.",
+    summaryEn: "Calculates battery capacity (Ah) and autonomy runtime from UPS load, DC battery bus voltage, and inverter efficiency.",
+    helperAr: "تُضاف معاملات الشيخوخة والحرارة عند التصميم النهائي لبنك البطاريات.",
+    helperEn: "Include aging and temperature factors for final battery bank design.",
+    formulas: ["Ah = (kW × 1000 × Hours) ÷ (V_dc × η × DoD)"],
+    formulaOutroAr: "زيادة زمن الصمود أو خفض جهد البنك ترفع السعة المطلوبة بالأمبير-ساعة.",
+    formulaOutroEn: "Longer backup time or lower DC bus voltage increases required Ah.",
+    exampleAr: "حمل 20 kW لمدة 0.5 ساعة على بنك 240V DC بكفاءة 0.92 وعمق تفريغ 0.8 يعطي سعة نحو 56.6 Ah.",
+    exampleEn: "20 kW for 0.5h at 240V DC (η=0.92, DoD=0.8) gives ~56.6 Ah.",
+    faqs: [
+      {qAr:"ما أثر ارتفاع حرارة غرفة البطاريات؟", qEn:"How does elevated battery room temperature affect life?", aAr:"ارتفاع الحرارة يقلل العمر الافتراضي للبطاريات بشكل ملحوظ.", aEn:"Higher ambient temperatures significantly shorten battery service life."}
+    ],
+    inputs: [
+      {id:"kw", labelAr:"حمل UPS الفعّال (kW)", labelEn:"UPS Active Load (kW)", type:"number", val:20},
+      {id:"hrs", labelAr:"زمن الصمود المطلوب (ساعة)", labelEn:"Backup Time (hours)", type:"number", val:0.5, step:"0.1"},
+      {id:"vdc", labelAr:"جهد بنك البطاريات (V DC)", labelEn:"Battery Bus Voltage (V DC)", type:"number", val:240},
+      {id:"eff", labelAr:"كفاءة العاكس (η)", labelEn:"Inverter Efficiency (η)", type:"number", val:0.92, step:"0.01"}
+    ],
+    compute(d){
+      const kw = Math.max(0.5, +d.kw || 20);
+      const hrs = Math.max(0.05, +d.hrs || 0.5);
+      const vdc = Math.max(12, +d.vdc || 240);
+      const eff = Math.min(1, Math.max(0.5, +d.eff || 0.92));
+      const dod = 0.8;
+      const ah = (kw * 1000 * hrs) / (vdc * eff * dod);
+      return {
+        highlight: {labelAr:"سعة البطارية المطلوبة", labelEn:"Required Battery Capacity", sub:"Ah", val:ah.toFixed(1), unit:"Ah"},
+        rows: [
+          {nameAr:"الطاقة المطلوبة على البطاريات", nameEn:"Required Battery Energy", val:((kw*1000*hrs)/eff).toFixed(0)+" Wh"},
+          {nameAr:"زمن الصمود المحدد", nameEn:"Specified Autonomy", val:hrs+" hr"}
+        ],
+        summarySummary: ah.toFixed(1)+" Ah"
+      };
+    }
+  },
+
+  lux: {
+    icon: "💡",
+    titleAr: "حاسبة شدة الإضاءة وعدد الوحدات (Lux)",
+    titleEn: "Illumination & Luminaire Count Calculator (Lux)",
+    summaryAr: "تحسب عدد وحدات الإنارة المطلوبة لتحقيق مستوى الإضاءة المستهدف (Lux) بناءً على المساحة واللومن ومعامل الاستخدام والصيانة.",
+    summaryEn: "Calculates required luminaire count for target Lux from area, lamp lumens, utilization factor, and maintenance factor.",
+    helperAr: "معامل الصيانة (MF) يراعي تراكم الأتربة وتراجع اللومن بمرور الوقت.",
+    helperEn: "Maintenance factor (MF) accounts for dirt accumulation and lumen depreciation.",
+    formulas: ["N = (E_lux × Area) ÷ (Φ_lm × UF × MF)"],
+    formulaOutroAr: "يُقرّب عدد الوحدات للأعلى لضمان تحقيق مستوى الإنارة المطلوب.",
+    formulaOutroEn: "Round luminaire count up to meet target illuminance.",
+    exampleAr: "مساحة 100 m² بمستوى 300 Lux ووحدة 3600 lm ومعاملات 0.7 و0.8 تحتاج نحو 15 وحدة.",
+    exampleEn: "100 m² at 300 Lux with 3600 lm fixtures (UF=0.7, MF=0.8) requires ~15 luminaires.",
+    faqs: [
+      {qAr:"ما وحدة قياس شدة الإضاءة السطحية؟", qEn:"What is the unit of surface illuminance?", aAr:"اللوكس (Lux) وهو يساوي لومن واحد لكل متر مربع (lm/m²).", aEn:"Lux (lx), equal to one lumen per square meter (lm/m²)."}
+    ],
+    inputs: [
+      {id:"area", labelAr:"مساحة المكان (m²)", labelEn:"Room Area (m²)", type:"number", val:100},
+      {id:"lux", labelAr:"شدة الإضاءة المستهدفة (Lux)", labelEn:"Target Illuminance (Lux)", type:"number", val:300},
+      {id:"lm", labelAr:"تدفق الوحدة الضوئي (Lumen)", labelEn:"Luminaire Flux (Lumen)", type:"number", val:3600},
+      {id:"mf", labelAr:"معامل الصيانة (MF)", labelEn:"Maintenance Factor (MF)", type:"number", val:0.8, step:"0.05"}
+    ],
+    compute(d){
+      const area = Math.max(1, +d.area || 100);
+      const lux = Math.max(10, +d.lux || 300);
+      const lm = Math.max(100, +d.lm || 3600);
+      const mf = Math.min(1, Math.max(0.3, +d.mf || 0.8));
+      const uf = 0.72;
+      const n = Math.ceil((lux * area) / (lm * uf * mf));
+      return {
+        highlight: {labelAr:"عدد وحدات الإنارة المقترح", labelEn:"Suggested Luminaires", sub:"Units", val:String(n), unit:"وحدة"},
+        rows: [
+          {nameAr:"إجمالي اللومن المطلوب", nameEn:"Total Lumens Required", val:Math.round((lux*area)/(uf*mf)).toLocaleString()+" lm"}
+        ],
+        summarySummary: n+" وحدة"
+      };
+    }
+  },
+
+  tank: {
+    icon: "🛢️",
+    titleAr: "حاسبة حجم خزان المياه (Water Tank Volume)",
+    titleEn: "Water Tank Volume Calculator",
+    summaryAr: "تحسب حجم خزان المياه بالمتر المكعب (m³) واللترات بناءً على الاستهلاك اليومي للفرد أو إجمالي الاستهلاك وعدد أيام الاحتياطي.",
+    summaryEn: "Calculates water tank volume (m³ and liters) from daily demand and reserve days.",
+    helperAr: "يُضاف هامش للغسيل والتشغيل والارتفاع الحر داخل الخزان حسب التصميم.",
+    helperEn: "Add freeboard and operational allowance according to project design.",
+    formulas: ["Volume (m³) = Daily Demand (m³/day) × Reserve Days", "Volume (Liters) = Volume (m³) × 1000"],
+    formulaOutroAr: "1 متر مكعب من الماء يساوي 1,000 لتر.",
+    formulaOutroEn: "1 cubic meter of water equals 1,000 liters.",
+    exampleAr: "استهلاك يومي 12 m³ لمدة يومين احتياطي يتطلب خزاناً بسعة 24 m³ (24,000 لتر).",
+    exampleEn: "12 m³/day for 2 reserve days requires 24 m³ (24,000 liters).",
+    faqs: [
+      {qAr:"لماذا يُخصّص احتياطي لعدة أيام؟", qEn:"Why keep multi-day water reserve?", aAr:"لتأمين استمرارية المياه أثناء أعمال الصيانة أو انقطاع التغذية الرئيسية.", aEn:"To maintain supply during maintenance or main supply interruptions."}
+    ],
+    inputs: [
+      {id:"daily", labelAr:"الاستهلاك اليومي (m³/day)", labelEn:"Daily Demand (m³/day)", type:"number", val:12},
+      {id:"days", labelAr:"أيام الاحتياطي (Days)", labelEn:"Reserve Days", type:"number", val:2}
+    ],
+    compute(d){
+      const daily = Math.max(0.1, +d.daily || 12);
+      const days = Math.max(0.5, +d.days || 2);
+      const m3 = daily * days;
+      const liters = m3 * 1000;
+      return {
+        highlight: {labelAr:"حجم الخزان المطلوب", labelEn:"Required Tank Volume", sub:"m³", val:m3.toFixed(1), unit:"m³"},
+        rows: [
+          {nameAr:"السعة باللترات", nameEn:"Capacity in Liters", val:Math.round(liters).toLocaleString()+" L"}
+        ],
+        summarySummary: m3.toFixed(1)+" m³"
+      };
+    }
+  },
+
+  units: {
+    icon: "🔄",
+    titleAr: "محول الوحدات الهندسية السريع (MEP Units)",
+    titleEn: "Quick MEP Engineering Unit Converter",
+    summaryAr: "يحوّل بسرعة بين وحدات المرافق الشائعة: kW ↔ HP، TR ↔ kW، bar ↔ psi، و CFM ↔ m³/h.",
+    summaryEn: "Quickly converts common MEP units: kW ↔ HP, TR ↔ kW, bar ↔ psi, and CFM ↔ m³/h.",
+    helperAr: "أدخل القيمة واختر نوع التحويل للحصول على النتيجة الفورية.",
+    helperEn: "Enter a value and select the conversion pair for instant results.",
+    formulas: ["1 HP ≈ 0.746 kW , 1 TR ≈ 3.517 kW", "1 bar ≈ 14.504 psi , 1 CFM ≈ 1.699 m³/h"],
+    formulaOutroAr: "مناسب للمراجعات السريعة في الموقع والمواصفات الفنية.",
+    formulaOutroEn: "Ideal for quick site checks and specification reviews.",
+    exampleAr: "100 kW تعادل نحو 134.05 HP، و10 TR تعادل نحو 35.17 kW.",
+    exampleEn: "100 kW equals ~134.05 HP, and 10 TR equals ~35.17 kW.",
+    faqs: [
+      {qAr:"ما عامل التحويل بين CFM و m³/h؟", qEn:"What is the conversion factor from CFM to m³/h?", aAr:"1 CFM يساوي تقريباً 1.699 متر مكعب في الساعة.", aEn:"1 CFM equals approximately 1.699 m³/h."}
+    ],
+    inputs: [
+      {id:"mode", labelAr:"نوع التحويل", labelEn:"Conversion Type", type:"select", val:"kw_hp", opts:[
+        {v:"kw_hp",ar:"kW → HP",en:"kW → HP"},
+        {v:"hp_kw",ar:"HP → kW",en:"HP → kW"},
+        {v:"tr_kw",ar:"TR → kW (تبريد)",en:"TR → kW (Cooling)"},
+        {v:"bar_psi",ar:"bar → psi (ضغط)",en:"bar → psi (Pressure)"},
+        {v:"cfm_m3h",ar:"CFM → m³/h (هواء)",en:"CFM → m³/h (Airflow)"}
+      ]},
+      {id:"val", labelAr:"القيمة المدخلة", labelEn:"Input Value", type:"number", val:100}
+    ],
+    compute(d){
+      const v = +d.val || 0;
+      let out = 0, unit = "";
+      if (d.mode === "kw_hp"){ out = v / 0.746; unit = "HP"; }
+      else if (d.mode === "hp_kw"){ out = v * 0.746; unit = "kW"; }
+      else if (d.mode === "tr_kw"){ out = v * 3.51685; unit = "kW"; }
+      else if (d.mode === "bar_psi"){ out = v * 14.5038; unit = "psi"; }
+      else { out = v * 1.69901; unit = "m³/h"; }
+      return {
+        highlight: {labelAr:"القيمة المحوّلة", labelEn:"Converted Value", sub:"Result", val:out.toFixed(2), unit},
+        rows: [{nameAr:"القيمة الأصلية", nameEn:"Original Value", val:String(v)}],
+        summarySummary: out.toFixed(2)+" "+unit
+      };
+    }
+  },
+
+  led: {
+    icon: "💡",
+    titleAr: "حاسبة مقاومة LED",
+    titleEn: "LED Resistor Calculator",
+    summaryAr: "تحسب قيمة مقاومة التوالي المطلوبة لحماية LED من زيادة التيار.",
+    summaryEn: "Calculates series current-limiting resistor value for an LED.",
+    helperAr: "اختر قيمة مقاومة قياسية قريبة أعلى من القيمة النظرية.",
+    helperEn: "Choose the next standard resistor value above theoretical resistance.",
+    formulas: ["R = (V_s - V_f) ÷ I_f"],
+    formulaOutroAr: "تأكد من قدرة المقاومة بالواط (P = I² × R).",
+    formulaOutroEn: "Verify resistor wattage rating (P = I² × R).",
+    exampleAr: "مصدر 12V و LED بجهد 2V وتيار 20mA يحتاج مقاومة 500 أوم.",
+    exampleEn: "12V supply, 2V LED drop, and 20mA current requires a 500 Ω resistor.",
+    faqs: [],
+    inputs: [
+      {id:"vs", labelAr:"جهد المصدر (V)", labelEn:"Supply Voltage (V)", type:"number", val:12},
+      {id:"vf", labelAr:"جهد LED الأمامي (V)", labelEn:"LED Forward Voltage (V)", type:"number", val:2.0, step:"0.1"},
+      {id:"ma", labelAr:"تيار LED المطلوب (mA)", labelEn:"LED Current (mA)", type:"number", val:20}
+    ],
+    compute(d){
+      const vs = +d.vs || 12, vf = +d.vf || 2, i = Math.max(1, +d.ma || 20)/1000;
+      const r = Math.max(0, (vs - vf)/i);
+      const p = i * i * r;
+      return {
+        highlight: {labelAr:"المقاومة المطلوبة", labelEn:"Required Resistor", sub:"R", val:r.toFixed(1), unit:"Ω"},
+        rows: [{nameAr:"قدرة المقاومة", nameEn:"Resistor Power", val:(p*1000).toFixed(0)+" mW"}],
+        summarySummary: r.toFixed(1)+" Ω"
+      };
+    }
+  },
+
+  rescolor: {
+    icon: "🎨",
+    titleAr: "حاسبة ألوان المقاومات (4 أشرطة)",
+    titleEn: "4-Band Resistor Color Code Calculator",
+    summaryAr: "تحسب قيمة المقاومة بالأوم بناءً على أرقام الأشرطة الثلاثة الأولى.",
+    summaryEn: "Calculates resistance value from the first three color bands.",
+    helperAr: "أدخل رقم اللون (0–9) للخانة الأولى والثانية وأُس المضاعف (0–6) للخانة الثالثة.",
+    helperEn: "Enter digit (0–9) for bands 1 & 2 and multiplier power (0–6) for band 3.",
+    formulas: ["R = (D1 × 10 + D2) × 10^M"],
+    formulaOutroAr: "0 أسود، 1 بني، 2 أحمر، 3 برتقالي، 4 أصفر، 5 أخضر، 6 أزرق.",
+    formulaOutroEn: "0 Black, 1 Brown, 2 Red, 3 Orange, 4 Yellow, 5 Green, 6 Blue.",
+    exampleAr: "1 و 0 ومضاعف 2 يعطي 1,000 أوم (1 kΩ).",
+    exampleEn: "Digits 1, 0 and multiplier 2 yield 1,000 Ω (1 kΩ).",
+    faqs: [],
+    inputs: [
+      {id:"d1", labelAr:"الشريط الأول (0-9)", labelEn:"Band 1 (0-9)", type:"number", val:1},
+      {id:"d2", labelAr:"الشريط الثاني (0-9)", labelEn:"Band 2 (0-9)", type:"number", val:0},
+      {id:"m", labelAr:"المضاعف 10^n (0-6)", labelEn:"Multiplier 10^n (0-6)", type:"number", val:2}
+    ],
+    compute(d){
+      const d1 = Math.min(9, Math.max(0, +d.d1||0));
+      const d2 = Math.min(9, Math.max(0, +d.d2||0));
+      const m = Math.min(6, Math.max(0, +d.m||0));
+      const ohms = (d1*10 + d2) * Math.pow(10, m);
+      return {
+        highlight: {labelAr:"قيمة المقاومة", labelEn:"Resistance Value", sub:"Ω", val:ohms.toLocaleString(), unit:"Ω"},
+        rows: [{nameAr:"بالكيلوأوم", nameEn:"In kΩ", val:(ohms/1000).toFixed(2)+" kΩ"}],
+        summarySummary: ohms.toLocaleString()+" Ω"
+      };
+    }
+  },
+
+  solar: {
+    icon: "☀️",
+    titleAr: "حاسبة منظومة الطاقة الشمسية",
+    titleEn: "Solar PV System Sizing Calculator",
+    summaryAr: "تقدّر قدرة الألواح الشمسية المطلوبة (kWp) بناءً على الاستهلاك اليومي وساعات الذروة الشمسية (PSH).",
+    summaryEn: "Estimates required PV array capacity (kWp) from daily kWh demand and peak sun hours (PSH).",
+    helperAr: "تختلف ساعات الذروة الشمسية حسب المدينة والفصل والاتجاه.",
+    helperEn: "Peak sun hours vary by location, season, and tilt/orientation.",
+    formulas: ["kWp = Daily kWh ÷ (PSH × System Efficiency)"],
+    formulaOutroAr: "تُؤخذ كفاءة المنظومة عادةً في حدود 0.78 إلى 0.85.",
+    formulaOutroEn: "Typical system performance ratio is 0.78–0.85.",
+    exampleAr: "استهلاك يومي 30 kWh مع 5.5 ساعات ذروة وكفاءة 0.8 يقترح منظومة نحو 6.82 kWp.",
+    exampleEn: "30 kWh/day at 5.5 PSH and 0.8 efficiency suggests ~6.82 kWp.",
+    faqs: [],
+    inputs: [
+      {id:"kwh", labelAr:"الاستهلاك اليومي (kWh/day)", labelEn:"Daily Demand (kWh/day)", type:"number", val:30},
+      {id:"psh", labelAr:"ساعات الذروة الشمسية (PSH)", labelEn:"Peak Sun Hours (PSH)", type:"number", val:5.5, step:"0.1"},
+      {id:"pr", labelAr:"معامل الأداء / الكفاءة", labelEn:"Performance Ratio", type:"number", val:0.8, step:"0.01"}
+    ],
+    compute(d){
+      const kwh = Math.max(1, +d.kwh||30);
+      const psh = Math.max(1, +d.psh||5.5);
+      const pr = Math.min(1, Math.max(0.4, +d.pr||0.8));
+      const kwp = kwh / (psh * pr);
+      return {
+        highlight: {labelAr:"قدرة الألواح المقترحة", labelEn:"Suggested PV Capacity", sub:"kWp", val:kwp.toFixed(2), unit:"kWp"},
+        rows: [{nameAr:"الإنتاج اليومي التقديري", nameEn:"Estimated Daily Yield", val:kwh.toFixed(1)+" kWh"}],
+        summarySummary: kwp.toFixed(2)+" kWp"
+      };
+    }
+  },
+
+  seriespar: {
+    icon: "🔗",
+    titleAr: "حاسبة التوالي والتوازي (مقاومتان)",
+    titleEn: "Series & Parallel Resistors Calculator",
+    summaryAr: "تحسب المقاومة المكافئة في حالتي التوصيل على التوالي وعلى التوازي لمقاومتين.",
+    summaryEn: "Calculates equivalent series and parallel resistance for two resistors.",
+    helperAr: "في التوصيل المتوازي تكون المقاومة المكافئة أصغر من أصغر مقاومة.",
+    helperEn: "Parallel equivalent resistance is always smaller than the smallest branch.",
+    formulas: ["R_series = R1 + R2", "R_parallel = (R1 × R2) ÷ (R1 + R2)"],
+    formulaOutroAr: "مناسبة لحسابات الدوائر الاختبارية والتوزيع.",
+    formulaOutroEn: "Useful for test circuits and distribution checks.",
+    exampleAr: "مقاومتان 100 أوم و 100 أوم تعطيان 200 أوم توالياً و 50 أوم توازياً.",
+    exampleEn: "Two 100 Ω resistors yield 200 Ω in series and 50 Ω in parallel.",
+    faqs: [],
+    inputs: [
+      {id:"r1", labelAr:"المقاومة الأولى R1 (Ω)", labelEn:"Resistor 1 R1 (Ω)", type:"number", val:100},
+      {id:"r2", labelAr:"المقاومة الثانية R2 (Ω)", labelEn:"Resistor 2 R2 (Ω)", type:"number", val:100}
+    ],
+    compute(d){
+      const r1 = Math.max(0.01, +d.r1||100), r2 = Math.max(0.01, +d.r2||100);
+      const ser = r1 + r2;
+      const par = (r1 * r2) / (r1 + r2);
+      return {
+        highlight: {labelAr:"المقاومة المكافئة (توازي)", labelEn:"Parallel Equivalent", sub:"R_par", val:par.toFixed(2), unit:"Ω"},
+        rows: [{nameAr:"المقاومة المكافئة (توالي)", nameEn:"Series Equivalent", val:ser.toFixed(2)+" Ω"}],
+        summarySummary: par.toFixed(2)+" Ω (Par) / "+ser.toFixed(2)+" Ω (Ser)"
+      };
+    }
+  },
+
+  rc: {
+    icon: "⏱️",
+    titleAr: "حاسبة ثابت الزمن RC",
+    titleEn: "RC Time Constant Calculator",
+    summaryAr: "تحسب ثابت الزمن (τ) بالثواني وزمن الشحن الكامل التقريبي (5τ) لدائرة مقاومة ومكثف.",
+    summaryEn: "Calculates time constant τ (seconds) and approximate full charge time (5τ) for an RC circuit.",
+    helperAr: "أدخل المقاومة بالأوم والسعة بالميكروفاراد.",
+    helperEn: "Enter resistance in Ohms and capacitance in microfarads (µF).",
+    formulas: ["τ (s) = R (Ω) × C (F)", "Full Charge ≈ 5 × τ"],
+    formulaOutroAr: "يصل المكثف إلى نحو 63.2% من الجهد خلال زمن قدره 1τ.",
+    formulaOutroEn: "Capacitor reaches ~63.2% of voltage in 1τ.",
+    exampleAr: "مقاومة 10k Ω ومكثف 100 µF تعطي ثابت زمن 1.0 ثانية.",
+    exampleEn: "10k Ω and 100 µF give a time constant of 1.0 second.",
+    faqs: [],
+    inputs: [
+      {id:"r", labelAr:"المقاومة R (Ω)", labelEn:"Resistance R (Ω)", type:"number", val:10000},
+      {id:"c", labelAr:"السعة C (µF)", labelEn:"Capacitance C (µF)", type:"number", val:100}
+    ],
+    compute(d){
+      const r = Math.max(0.1, +d.r||10000);
+      const cF = Math.max(0.001, +d.c||100) * 1e-6;
+      const tau = r * cF;
+      return {
+        highlight: {labelAr:"ثابت الزمن (τ)", labelEn:"Time Constant (τ)", sub:"sec", val:tau.toFixed(3), unit:"s"},
+        rows: [{nameAr:"زمن الشحن التقريبي (5τ)", nameEn:"Approx. Charge Time (5τ)", val:(tau*5).toFixed(3)+" s"}],
+        summarySummary: tau.toFixed(3)+" s"
+      };
+    }
+  },
+
+  t555: {
+    icon: "⏲️",
+    titleAr: "حاسبة المؤقت 555 (Astable Mode)",
+    titleEn: "555 Timer Astable Calculator",
+    summaryAr: "تحسب التردد ودورة العمل (Duty Cycle) للمؤقت 555 في الوضع غير المستقر.",
+    summaryEn: "Calculates frequency and duty cycle for a 555 timer in astable mode.",
+    helperAr: "أدخل قيمتي المقاومة بالكيلوأوم والمكثف بالميكروفاراد.",
+    helperEn: "Enter resistors in kΩ and capacitor in µF.",
+    formulas: ["f (Hz) = 1.44 ÷ ((R1 + 2×R2) × C)", "Duty (%) = ((R1 + R2) ÷ (R1 + 2×R2)) × 100"],
+    formulaOutroAr: "تكون دورة العمل في 555 القياسي أكبر من 50%.",
+    formulaOutroEn: "Standard 555 astable duty cycle is above 50%.",
+    exampleAr: "R1=1kΩ, R2=10kΩ, C=10µF تعطي تردداً يقارب 6.86 Hz.",
+    exampleEn: "R1=1kΩ, R2=10kΩ, C=10µF yields ~6.86 Hz.",
+    faqs: [],
+    inputs: [
+      {id:"r1", labelAr:"المقاومة R1 (kΩ)", labelEn:"Resistor R1 (kΩ)", type:"number", val:1},
+      {id:"r2", labelAr:"المقاومة R2 (kΩ)", labelEn:"Resistor R2 (kΩ)", type:"number", val:10},
+      {id:"c", labelAr:"المكثف C (µF)", labelEn:"Capacitor C (µF)", type:"number", val:10}
+    ],
+    compute(d){
+      const r1 = Math.max(0.1, +d.r1||1)*1000;
+      const r2 = Math.max(0.1, +d.r2||10)*1000;
+      const c = Math.max(0.001, +d.c||10)*1e-6;
+      const freq = 1.44 / ((r1 + 2*r2)*c);
+      const duty = ((r1 + r2)/(r1 + 2*r2))*100;
+      return {
+        highlight: {labelAr:"التردد الناتج", labelEn:"Output Frequency", sub:"Hz", val:freq.toFixed(2), unit:"Hz"},
+        rows: [{nameAr:"دورة العمل (Duty Cycle)", nameEn:"Duty Cycle", val:duty.toFixed(1)+" %"}],
+        summarySummary: freq.toFixed(2)+" Hz"
+      };
+    }
+  },
+
+  threePhase: {
+    icon: "🔺",
+    titleAr: "حاسبة ثلاثي الطور (قدرة وتيار)",
+    titleEn: "Three-Phase Power & Current Calculator",
+    summaryAr: "تحسب التيار والقدرة الظاهرية والفعّالة لنظام ثلاثي الطور.",
+    summaryEn: "Calculates current, kVA, and kW for a three-phase system.",
+    helperAr: "الجهد المدخل هو جهد الخط (Line Voltage).",
+    helperEn: "Input voltage is line-to-line voltage.",
+    formulas: ["I = (kW × 1000) ÷ (√3 × V_L × PF)"],
+    formulaOutroAr: "يُستخدم في لوحات التوزيع الرئيسية والمحركات الثلاثية.",
+    formulaOutroEn: "Used for main distribution panels and 3-phase loads.",
+    exampleAr: "حمل 100 kW عند 400V بمعامل قدرة 0.85 يعطي تياراً نحو 169.8A.",
+    exampleEn: "100 kW at 400V, 0.85 PF gives ~169.8A.",
+    faqs: [],
+    inputs: [
+      {id:"kw", labelAr:"القدرة الفعّالة (kW)", labelEn:"Active Power (kW)", type:"number", val:100},
+      {id:"v", labelAr:"جهد الخط (V)", labelEn:"Line Voltage (V)", type:"number", val:400},
+      {id:"pf", labelAr:"معامل القدرة", labelEn:"Power Factor", type:"number", val:0.85, step:"0.01"}
+    ],
+    compute(d){
+      const kw = Math.max(0, +d.kw||100), v = Math.max(100, +d.v||400), pf = Math.min(1, Math.max(0.1, +d.pf||0.85));
+      const i = (kw*1000)/(Math.sqrt(3)*v*pf);
+      const kva = kw/pf;
+      return {
+        highlight: {labelAr:"تيار الطور (Line Current)", labelEn:"Line Current", sub:"A", val:i.toFixed(1), unit:"A"},
+        rows: [{nameAr:"القدرة الظاهرية", nameEn:"Apparent Power", val:kva.toFixed(2)+" kVA"}],
+        summarySummary: i.toFixed(1)+" A"
+      };
+    }
+  },
+
+  batlife: {
+    icon: "🔋",
+    titleAr: "حاسبة عمر البطارية التقريبي",
+    titleEn: "Battery Runtime Estimator",
+    summaryAr: "تقدّر زمن تشغيل البطارية بالساعات بناءً على سعتها (Ah) وتيار الحمل (A).",
+    summaryEn: "Estimates battery runtime in hours from capacity (Ah) and load current (A).",
+    helperAr: "يُؤخذ عامل تصحيح 0.85 لمراعاة خصائص التفريغ.",
+    helperEn: "Applies a 0.85 discharge factor.",
+    formulas: ["Runtime (hrs) = (Capacity_Ah × 0.85) ÷ Load_A"],
+    formulaOutroAr: "يتغير الزمن الفعلي حسب معدل التفريغ وحالة البطارية.",
+    formulaOutroEn: "Actual runtime depends on discharge rate and battery health.",
+    exampleAr: "بطارية 100 Ah مع حمل 10A تعطي نحو 8.5 ساعة تشغيل.",
+    exampleEn: "100 Ah battery with 10A load gives ~8.5 hours.",
+    faqs: [],
+    inputs: [
+      {id:"ah", labelAr:"سعة البطارية (Ah)", labelEn:"Battery Capacity (Ah)", type:"number", val:100},
+      {id:"a", labelAr:"تيار الحمل (A)", labelEn:"Load Current (A)", type:"number", val:10}
+    ],
+    compute(d){
+      const ah = Math.max(1, +d.ah||100), a = Math.max(0.1, +d.a||10);
+      const hrs = (ah * 0.85) / a;
+      return {
+        highlight: {labelAr:"زمن التشغيل التقريبي", labelEn:"Estimated Runtime", sub:"Hours", val:hrs.toFixed(1), unit:"hr"},
+        rows: [{nameAr:"السعة الفعالة المقدرة", nameEn:"Usable Capacity", val:(ah*0.85).toFixed(1)+" Ah"}],
+        summarySummary: hrs.toFixed(1)+" hr"
+      };
+    }
+  },
+
+  adc: {
+    icon: "📊",
+    titleAr: "حاسبة ADC (الجهد مقابل القيمة الرقمية)",
+    titleEn: "ADC Resolution & Voltage Calculator",
+    summaryAr: "تحسب دقة الخطوة (Step Size) والقيمة الرقمية المقابلة لجهد دخل معين.",
+    summaryEn: "Calculates step voltage and digital count for a given input voltage.",
+    helperAr: "مفيدة لأنظمة القياس والمراقبة والتحكم.",
+    helperEn: "Useful for telemetry, sensing, and control systems.",
+    formulas: ["Levels = 2^N , Step = V_ref ÷ Levels"],
+    formulaOutroAr: "كلما زادت عدد البتات زادت دقة التمييز للجهد.",
+    formulaOutroEn: "Higher bit resolution yields finer voltage steps.",
+    exampleAr: "محول 10-bit بجهد مرجعي 5V يعطي نحو 4.88 mV لكل خطوة.",
+    exampleEn: "A 10-bit ADC with 5V reference gives ~4.88 mV per step.",
+    faqs: [],
+    inputs: [
+      {id:"bits", labelAr:"دقة المحول (Bits)", labelEn:"Resolution (Bits)", type:"number", val:10},
+      {id:"vref", labelAr:"الجهد المرجعي Vref (V)", labelEn:"Reference Voltage (V)", type:"number", val:5},
+      {id:"vin", labelAr:"جهد الدخل Vin (V)", labelEn:"Input Voltage (V)", type:"number", val:2.5, step:"0.1"}
+    ],
+    compute(d){
+      const bits = Math.min(24, Math.max(1, +d.bits||10));
+      const vref = Math.max(0.1, +d.vref||5);
+      const vin = Math.max(0, +d.vin||2.5);
+      const levels = Math.pow(2, bits);
+      const stepMv = (vref / levels) * 1000;
+      const code = Math.min(levels - 1, Math.round((vin / vref) * levels));
+      return {
+        highlight: {labelAr:"القيمة الرقمية (ADC Code)", labelEn:"Digital Code", sub:"Count", val:String(code), unit:"/ "+(levels-1)},
+        rows: [{nameAr:"قيمة الخطوة (Step)", nameEn:"Step Size", val:stepMv.toFixed(2)+" mV"}],
+        summarySummary: "Code "+code+" ("+stepMv.toFixed(2)+" mV/step)"
+      };
+    }
+  },
+
+  pwm: {
+    icon: "〰️",
+    titleAr: "حاسبة PWM (متوسط الجهد)",
+    titleEn: "PWM Average Voltage Calculator",
+    summaryAr: "تحسب متوسط جهد الخرج بناءً على جهد الإشارة ونسبة دورة العمل (Duty Cycle).",
+    summaryEn: "Calculates average output voltage from signal amplitude and duty cycle.",
+    helperAr: "أدخل نسبة دورة العمل من 0 إلى 100%.",
+    helperEn: "Enter duty cycle from 0 to 100%.",
+    formulas: ["V_avg = V_peak × (Duty% ÷ 100)"],
+    formulaOutroAr: "تُستخدم في التحكم بالسرعة والإضاءة.",
+    formulaOutroEn: "Used in motor speed and lighting control.",
+    exampleAr: "إشارة 24V بنسبة 50% تعطي متوسط جهد 12V.",
+    exampleEn: "24V signal at 50% duty gives 12V average.",
+    faqs: [],
+    inputs: [
+      {id:"v", labelAr:"جهد القمة (V)", labelEn:"Peak Voltage (V)", type:"number", val:24},
+      {id:"duty", labelAr:"دورة العمل Duty (%)", labelEn:"Duty Cycle (%)", type:"number", val:50}
+    ],
+    compute(d){
+      const v = +d.v||24, duty = Math.min(100, Math.max(0, +d.duty||50));
+      const avg = v * (duty/100);
+      return {
+        highlight: {labelAr:"متوسط الجهد (V_avg)", labelEn:"Average Voltage", sub:"V", val:avg.toFixed(2), unit:"V"},
+        rows: [{nameAr:"دورة العمل", nameEn:"Duty Cycle", val:duty+" %"}],
+        summarySummary: avg.toFixed(2)+" V"
+      };
+    }
+  },
+
+  uart: {
+    icon: "📡",
+    titleAr: "حاسبة سرعة UART وزمن البايت",
+    titleEn: "UART Baud Rate & Byte Time Calculator",
+    summaryAr: "تحسب زمن نقل البايت الواحد والسرعة الفعلية بالبايت/ثانية لإطار 8N1.",
+    summaryEn: "Calculates single-byte transmission time and throughput in bytes/sec for an 8N1 frame.",
+    helperAr: "إطار 8N1 يتكون عادةً من 10 بتات (1 start + 8 data + 1 stop).",
+    helperEn: "An 8N1 frame typically uses 10 bits (1 start + 8 data + 1 stop).",
+    formulas: ["Byte Time (ms) = (10 ÷ Baud) × 1000"],
+    formulaOutroAr: "مفيدة لضبط مهلات الاتصال التسلسلي (Timeouts).",
+    formulaOutroEn: "Helpful for setting serial communication timeouts.",
+    exampleAr: "سرعة 9600 baud تعطي نحو 1.04 ms لكل بايت.",
+    exampleEn: "9600 baud gives ~1.04 ms per byte.",
+    faqs: [],
+    inputs: [
+      {id:"baud", labelAr:"سرعة الاتصال (Baud rate)", labelEn:"Baud Rate (bps)", type:"number", val:9600}
+    ],
+    compute(d){
+      const baud = Math.max(110, +d.baud||9600);
+      const msPerByte = (10 / baud) * 1000;
+      const bytesPerSec = baud / 10;
+      return {
+        highlight: {labelAr:"زمن البايت الواحد", labelEn:"Time per Byte", sub:"ms", val:msPerByte.toFixed(2), unit:"ms"},
+        rows: [{nameAr:"المعدل النظري", nameEn:"Throughput", val:Math.round(bytesPerSec).toLocaleString()+" B/s"}],
+        summarySummary: msPerByte.toFixed(2)+" ms/byte"
+      };
+    }
+  },
+
+  batbank: {
+    icon: "🔋",
+    titleAr: "حاسبة بنك البطاريات (توالي وتوازي)",
+    titleEn: "Battery Bank Series/Parallel Calculator",
+    summaryAr: "تحسب عدد البطاريات اللازمة للوصول إلى الجهد الكلي والسعة الإجمالية للبنك.",
+    summaryEn: "Calculates required batteries for target bank voltage and total Ah capacity.",
+    helperAr: "أدخل جهد البطارية الواحدة والجهد المطلوب للبنك وعدد السلاسل المتوازية.",
+    helperEn: "Enter single battery voltage, target bank voltage, and parallel strings.",
+    formulas: ["Series = V_bank ÷ V_batt", "Total Batteries = Series × Parallel"],
+    formulaOutroAr: "تزداد السعة الكلية بزيادة عدد السلاسل المتوازية.",
+    formulaOutroEn: "Total Ah scales with parallel strings.",
+    exampleAr: "بطارية 12V 100Ah وبنك 48V مع سلسلتين متوازيتين يتطلب 8 بطاريات وسعة 200Ah.",
+    exampleEn: "12V 100Ah batteries for a 48V bank with 2 parallel strings need 8 batteries and 200Ah.",
+    faqs: [],
+    inputs: [
+      {id:"vbatt", labelAr:"جهد البطارية الواحدة (V)", labelEn:"Single Battery Voltage (V)", type:"number", val:12},
+      {id:"vbank", labelAr:"الجهد المطلوب للبنك (V)", labelEn:"Target Bank Voltage (V)", type:"number", val:48},
+      {id:"ah", labelAr:"سعة البطارية الواحدة (Ah)", labelEn:"Single Battery Ah", type:"number", val:100},
+      {id:"par", labelAr:"عدد السلاسل المتوازية", labelEn:"Parallel Strings", type:"number", val:2}
+    ],
+    compute(d){
+      const vb = Math.max(2, +d.vbatt||12), vtot = Math.max(vb, +d.vbank||48);
+      const ah = Math.max(1, +d.ah||100), par = Math.max(1, Math.round(+d.par||2));
+      const ser = Math.ceil(vtot / vb);
+      const totalBatt = ser * par;
+      const totalAh = ah * par;
+      return {
+        highlight: {labelAr:"إجمالي عدد البطاريات", labelEn:"Total Batteries", sub:"Units", val:String(totalBatt), unit:"بطارية"},
+        rows: [
+          {nameAr:"بطاريات في كل سلسلة (توالي)", nameEn:"Batteries in Series", val:ser+" × "+(vtot/ser).toFixed(0)+"V"},
+          {nameAr:"السعة الإجمالية للبنك", nameEn:"Total Bank Capacity", val:totalAh+" Ah"}
+        ],
+        summarySummary: totalBatt+" بطارية ("+totalAh+" Ah)"
+      };
+    }
+  },
+
+  inverter: {
+    icon: "⚡",
+    titleAr: "حاسبة قدرة الإنفرتر وسحب البطاريات",
+    titleEn: "Inverter Sizing & DC Draw Calculator",
+    summaryAr: "تحسب سعة الإنفرتر المقترحة (VA) وتيار السحب المستمر من البطاريات (DC Amps).",
+    summaryEn: "Calculates suggested inverter VA rating and DC battery current draw.",
+    helperAr: "يُراعى معامل القدرة وكفاءة الإنفرتر عند حساب تيار البطاريات.",
+    helperEn: "Accounts for power factor and inverter efficiency in DC current draw.",
+    formulas: ["I_dc (A) = (Load_W ÷ η) ÷ V_dc"],
+    formulaOutroAr: "تأكد من تحمّل كابلات البطارية والفيوز لتيار DC المحسوب.",
+    formulaOutroEn: "Ensure DC cables and fuses handle calculated battery current.",
+    exampleAr: "حمل 1500W على جهد 24V بكفاءة 0.9 يعطي تياراً نحو 69.4A وسعة إنفرتر نحو 1875 VA.",
+    exampleEn: "1500W load at 24V (η=0.9) draws ~69.4A DC and suggests ~1875 VA.",
+    faqs: [],
+    inputs: [
+      {id:"w", labelAr:"قدرة الحمل AC (Watt)", labelEn:"AC Load Power (Watt)", type:"number", val:1500},
+      {id:"vdc", labelAr:"جهد البطارية (V DC)", labelEn:"Battery Voltage (V DC)", type:"number", val:24},
+      {id:"pf", labelAr:"معامل القدرة", labelEn:"Power Factor", type:"number", val:0.8, step:"0.01"},
+      {id:"eff", labelAr:"كفاءة الإنفرتر (η)", labelEn:"Inverter Efficiency (η)", type:"number", val:0.9, step:"0.01"}
+    ],
+    compute(d){
+      const w = Math.max(10, +d.w||1500), vdc = Math.max(12, +d.vdc||24);
+      const pf = Math.min(1, Math.max(0.5, +d.pf||0.8));
+      const eff = Math.min(1, Math.max(0.5, +d.eff||0.9));
+      const va = w / pf;
+      const idc = (w / eff) / vdc;
+      return {
+        highlight: {labelAr:"تيار السحب من البطارية", labelEn:"DC Battery Current", sub:"A DC", val:idc.toFixed(1), unit:"A"},
+        rows: [{nameAr:"القدرة الظاهرية للإنفرتر", nameEn:"Suggested Inverter VA", val:Math.round(va)+" VA"}],
+        summarySummary: idc.toFixed(1)+" A DC / "+Math.round(va)+" VA"
+      };
+    }
+  }
+};
+
+const THEMES = ["day", "slate", "night"];
+const THEME_META = {
+  day: {
+    icon: "☀️",
+    titleAr: "الوضع النهاري (اضغط للانتقال إلى الوضع الكحلي)",
+    titleEn: "Day Mode (Click for Slate Mode)"
+  },
+  slate: {
+    icon: "◐",
+    titleAr: "الوضع الكحلي الداكن (اضغط للانتقال إلى الوضع الليلي)",
+    titleEn: "Slate Mode (Click for Night Mode)"
+  },
+  night: {
+    icon: "🌙",
+    titleAr: "الوضع الليلي (اضغط للانتقال إلى الوضع النهاري)",
+    titleEn: "Night Mode (Click for Day Mode)"
+  }
+};
+
+let currentLang = "ar";
+let currentTheme = localStorage.getItem("sigma_page_theme") || "night";
+if (!THEMES.includes(currentTheme)) currentTheme = "night";
+
+let currentCalcKey = "pfc";
+let completedCourses = JSON.parse(localStorage.getItem("sigma_done_courses_v2") || "[]");
+let savedResults = JSON.parse(localStorage.getItem("sigma_calc_history_v2") || "[]");
+
+function applyTheme(themeName){
+  currentTheme = themeName;
+  document.documentElement.setAttribute("data-theme", themeName);
+  localStorage.setItem("sigma_page_theme", themeName);
+  const meta = THEME_META[themeName];
+  const iconEl = document.getElementById("themeIcon");
+  const btnEl = document.getElementById("themeToggleBtn");
+  if (iconEl) iconEl.textContent = meta.icon;
+  if (btnEl){
+    const label = currentLang === "ar" ? meta.titleAr : meta.titleEn;
+    btnEl.title = label;
+    btnEl.setAttribute("aria-label", label);
+  }
+}
+
+function cycleTheme(){
+  const nextIdx = (THEMES.indexOf(currentTheme) + 1) % THEMES.length;
+  applyTheme(THEMES[nextIdx]);
+}
+
+function renderSolarWorkshop(){
+  const grid = document.getElementById("solarWorkshopGrid");
+  if (!grid) return;
+  grid.innerHTML = SOLAR_WORKSHOP_ITEMS.map(item => `
+    <div class="solar-step-card">
+      <h4>${currentLang === "ar" ? item.titleAr : item.titleEn}</h4>
+      <p>${currentLang === "ar" ? item.descAr : item.descEn}</p>
+    </div>
+  `).join("");
+}
+
+function renderCourses(){
+  const q = (document.getElementById("courseSearchInput").value || "").trim().toLowerCase();
+  const grid = document.getElementById("coursesGrid");
+  grid.innerHTML = "";
+  COURSES_13.forEach(c => {
+    const label = currentLang === "ar" ? c.ar : c.en;
+    if (q && !label.toLowerCase().includes(q)) return;
+    const checked = completedCourses.includes(c.id);
+    const div = document.createElement("div");
+    div.className = "course-item";
+    div.innerHTML = `
+      <div>
+        <div class="c-title">${label}</div>
+        <div class="c-cat">${currentLang === "ar" ? "مسار معتمد" : "Training Track"}</div>
+      </div>
+      <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCourse('${c.id}', this.checked)">
+    `;
+    grid.appendChild(div);
+  });
+  updateProgressUI();
+}
+
+function toggleCourse(id, isChecked){
+  if (isChecked && !completedCourses.includes(id)) completedCourses.push(id);
+  if (!isChecked) completedCourses = completedCourses.filter(x => x !== id);
+  localStorage.setItem("sigma_done_courses_v2", JSON.stringify(completedCourses));
+  updateProgressUI();
+}
+
+function resetCourseProgress(){
+  completedCourses = [];
+  localStorage.setItem("sigma_done_courses_v2", "[]");
+  renderCourses();
+}
+
+function updateProgressUI(){
+  const done = completedCourses.length;
+  const pct = Math.round((done / COURSES_13.length) * 100);
+  document.getElementById("progressText").textContent = `${done} / ${COURSES_13.length} (${pct}%)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function filterCourses(){ renderCourses(); }
+
+function renderOtherCalcButtons(){
+  const grid = document.getElementById("otherCalcsGrid");
+  grid.innerHTML = "";
+  Object.entries(CALCULATORS).forEach(([key, cfg]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "other-calc-btn" + (key === currentCalcKey ? " active" : "");
+    btn.innerHTML = `<span>${cfg.icon}</span><span>${currentLang === "ar" ? cfg.titleAr : cfg.titleEn}</span>`;
+    btn.onclick = () => selectCalculator(key, true);
+    grid.appendChild(btn);
+  });
+}
+
+function selectCalculator(key, scrollToCard = false){
+  if (!CALCULATORS[key]) return;
+  currentCalcKey = key;
+  const cfg = CALCULATORS[key];
+  document.getElementById("calcMainIcon").textContent = cfg.icon;
+  document.getElementById("calcMainTitle").textContent = currentLang === "ar" ? cfg.titleAr : cfg.titleEn;
+  document.getElementById("calcSummaryHead").textContent = currentLang === "ar" ? "✓ باختصار" : "✓ In Short";
+  document.getElementById("calcSummaryText").textContent = currentLang === "ar" ? cfg.summaryAr : cfg.summaryEn;
+  document.getElementById("calcHelperNote").textContent = currentLang === "ar" ? cfg.helperAr : cfg.helperEn;
+  document.getElementById("calcFormulaOutro").textContent = currentLang === "ar" ? cfg.formulaOutroAr : cfg.formulaOutroEn;
+  document.getElementById("calcExampleText").textContent = currentLang === "ar" ? cfg.exampleAr : cfg.exampleEn;
+
+  const inputsWrap = document.getElementById("calcDynamicInputs");
+  inputsWrap.innerHTML = "";
+  cfg.inputs.forEach(inp => {
+    const group = document.createElement("div");
+    group.className = "form-group";
+    const lbl = document.createElement("label");
+    lbl.setAttribute("for", "dyn_" + inp.id);
+    lbl.textContent = currentLang === "ar" ? inp.labelAr : inp.labelEn;
+    group.appendChild(lbl);
+
+    let el;
+    if (inp.type === "select"){
+      el = document.createElement("select");
+      el.className = "form-control";
+      el.id = "dyn_" + inp.id;
+      inp.opts.forEach(o => {
+        const opt = document.createElement("option");
+        opt.value = o.v;
+        opt.textContent = currentLang === "ar" ? o.ar : o.en;
+        if (o.v === inp.val) opt.selected = true;
+        el.appendChild(opt);
+      });
+      el.addEventListener("change", computeCurrentCalc);
+    } else {
+      el = document.createElement("input");
+      el.className = "form-control";
+      el.type = inp.type || "number";
+      el.id = "dyn_" + inp.id;
+      el.value = inp.val;
+      if (inp.step) el.step = inp.step;
+      el.addEventListener("input", computeCurrentCalc);
+    }
+    group.appendChild(el);
+    inputsWrap.appendChild(group);
+  });
+
+  const fList = document.getElementById("calcFormulaList");
+  fList.innerHTML = cfg.formulas.map(f => `<div class="formula-box">${f}</div>`).join("");
+
+  const faqList = document.getElementById("calcFaqList");
+  if (cfg.faqs && cfg.faqs.length){
+    faqList.innerHTML = cfg.faqs.map(fq => `
+      <details class="faq-item">
+        <summary>${currentLang === "ar" ? fq.qAr : fq.qEn}</summary>
+        <div class="faq-body">${currentLang === "ar" ? fq.aAr : fq.aEn}</div>
+      </details>
+    `).join("");
+  } else {
+    faqList.innerHTML = `<p class="helper-note" style="margin:0">${currentLang === "ar" ? "تحقّق من القيم المدخلة وتحديث النتائج لحظياً أعلاه." : "Verify input values and view real-time outputs above."}</p>`;
+  }
+
+  renderOtherCalcButtons();
+  computeCurrentCalc();
+
+  if (scrollToCard){
+    document.getElementById("calculatorsSection").scrollIntoView({behavior:"smooth"});
+  }
+}
+
+function getCurrentInputValues(){
+  const cfg = CALCULATORS[currentCalcKey];
+  const vals = {};
+  cfg.inputs.forEach(inp => {
+    const el = document.getElementById("dyn_" + inp.id);
+    vals[inp.id] = el ? el.value : inp.val;
+  });
+  return vals;
+}
+
+function computeCurrentCalc(){
+  const cfg = CALCULATORS[currentCalcKey];
+  const vals = getCurrentInputValues();
+  const res = cfg.compute(vals);
+  const outWrap = document.getElementById("calcDynamicOutputs");
+  const hLabel = currentLang === "ar" ? res.highlight.labelAr : res.highlight.labelEn;
+
+  let html = `
+    <div class="result-highlight">
+      <div class="res-label">
+        <strong>${hLabel}</strong>
+        <span>${res.highlight.sub}</span>
+      </div>
+      <div class="res-val">
+        <span class="num-big">${res.highlight.val}</span>
+        <span class="unit-sub">${res.highlight.unit}</span>
+      </div>
+    </div>
+  `;
+  res.rows.forEach(r => {
+    html += `
+      <div class="result-row">
+        <span class="r-name">${currentLang === "ar" ? r.nameAr : r.nameEn}</span>
+        <span class="r-val">${r.val}</span>
+      </div>
+    `;
+  });
+  outWrap.innerHTML = html;
+}
+
+function saveCurrentCalc(){
+  const cfg = CALCULATORS[currentCalcKey];
+  const vals = getCurrentInputValues();
+  const res = cfg.compute(vals);
+  const entry = {
+    id: Date.now(),
+    calcTitle: currentLang === "ar" ? cfg.titleAr : cfg.titleEn,
+    summary: res.summarySummary,
+    time: new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})
+  };
+  savedResults.unshift(entry);
+  savedResults = savedResults.slice(0, 25);
+  localStorage.setItem("sigma_calc_history_v2", JSON.stringify(savedResults));
+  renderSavedResults();
+}
+
+function deleteSavedResult(id){
+  savedResults = savedResults.filter(x => x.id !== id);
+  localStorage.setItem("sigma_calc_history_v2", JSON.stringify(savedResults));
+  renderSavedResults();
+}
+
+function clearSavedResults(){
+  savedResults = [];
+  localStorage.setItem("sigma_calc_history_v2", "[]");
+  renderSavedResults();
+}
+
+function renderSavedResults(){
+  const list = document.getElementById("savedResultsList");
+  if (!savedResults.length){
+    list.innerHTML = `<p class="helper-note" style="margin:0">${currentLang === "ar" ? "لا توجد نتائج محفوظة بعد. اضغط على «حفظ الحساب» لإضافة نتيجة." : "No saved results yet. Click Save Calculation to store an entry."}</p>`;
+    return;
+  }
+  list.innerHTML = savedResults.map(item => `
+    <div class="saved-item">
+      <div>
+        <strong>${item.calcTitle}</strong> — <span style="color:var(--gold);font-weight:800">${item.summary}</span>
+        <span style="color:var(--muted);font-size:.78rem"> (${item.time})</span>
+      </div>
+      <button class="btn-del" type="button" onclick="deleteSavedResult(${item.id})">${currentLang === "ar" ? "حذف" : "Delete"}</button>
+    </div>
+  `).join("");
+}
+
+function toggleLanguage(){
+  currentLang = currentLang === "ar" ? "en" : "ar";
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+  applyStaticTranslations();
+  applyTheme(currentTheme);
+  renderSolarWorkshop();
+  renderCourses();
+  selectCalculator(currentCalcKey, false);
+  renderSavedResults();
+}
+
+function applyStaticTranslations(){
+  const ar = currentLang === "ar";
+  document.getElementById("toggleLangBtn").textContent = ar ? "English" : "العربية";
+  document.getElementById("ui_brand_l1").textContent = ar ? "سيجما لإدارة المرافق" : "Sigma Facility Management";
+  document.getElementById("ui_brand_l2").textContent = ar
+    ? "Sigma Facility Management Academy — تشغيل وصيانة المرافق والأنظمة الكهروميكانيكية"
+    : "Sigma Facility Management Academy — MEP Operations, Maintenance & Facility Engineering";
+  document.getElementById("ui_hero_h1").textContent = ar
+    ? "أكاديمية سيجما لإدارة المرافق والتشغيل والصيانة"
+    : "Sigma Academy for Facility Management, Operations & Maintenance";
+  document.getElementById("ui_hero_p").textContent = ar
+    ? "منصة تطبيقية تجمع مسارات التدريب الـ 13، ومعايير الهارد سيرفس والسوفت سيرفس، وحاسبات المرافق الهندسية التفاعلية الفورية، وورشة الطاقة الشمسية."
+    : "Practical hub combining 13 training tracks, Hard & Soft Services standards, instant interactive MEP calculators, and Solar PV Workshop.";
+  document.getElementById("courseSearchInput").placeholder = ar ? "ابحث في الدورات الـ 13 أو الأقسام..." : "Search the 13 courses or sections...";
+  document.getElementById("ui_prog_label").textContent = ar ? "تقدم إتمام الدورات (13 دورة)" : "Course Completion Progress (13 Courses)";
+  document.getElementById("ui_hard_title").textContent = ar ? "🔧 الهارد سيرفس (Hard Services)" : "🔧 Hard Services";
+  document.getElementById("ui_hard_desc").textContent = ar
+    ? "صيانة وتشغيل الأنظمة الكهربائية (المحولات، القواطع، المولدات، UPS، تحسين معامل القدرة)، التكييف والتهوية (HVAC)، السباكة والمضخات، وأنظمة الإنذار والإطفاء."
+    : "Operation and maintenance of electrical systems (transformers, switchgear, generators, UPS, PF correction), HVAC, plumbing & pumps, and fire alarm/suppression.";
+  document.getElementById("ui_soft_title").textContent = ar ? "🧹 السوفت سيرفس (Soft Services)" : "🧹 Soft Services";
+  document.getElementById("ui_soft_desc").textContent = ar
+    ? "إدارة خدمات النظافة والتعقيم، الأمن والسلامة الميدانية، تنسيق الحدائق، إدارة النفايات، الضيافة والاستقبال، ومراقبة اتفاقيات مستوى الخدمة (SLA) وتجربة المستفيدين."
+    : "Cleaning and sanitation, security and safety support, landscaping, waste management, reception/hospitality, SLA tracking, and occupant experience.";
+  document.getElementById("ui_courses_h2").textContent = ar ? "📚 مسارات ودورات إدارة المرافق (13 دورة)" : "📚 Facility Management Tracks & Courses (13 Courses)";
+  document.getElementById("ui_reset_prog").textContent = ar ? "إعادة ضبط التقدم" : "Reset Progress";
+  document.getElementById("calcCardTitle").textContent = ar ? "🧮 الحاسبة" : "🧮 Calculator";
+  document.getElementById("btnSaveCalc").textContent = ar ? "💾 حفظ الحساب" : "💾 Save Calculation";
+  document.getElementById("btnPrintPdf").textContent = ar ? "📄 تقرير PDF" : "📄 PDF Report";
+  document.getElementById("plansLinkBtn").textContent = ar ? "★ الخطط وسجل النتائج" : "★ Plans & Saved Log";
+  document.getElementById("calcFormulaTitle").textContent = ar ? "📐 طريقة الحساب" : "📐 Calculation Method";
+  document.getElementById("calcExampleTitle").textContent = ar ? "📝 مثال" : "📝 Example";
+  document.getElementById("calcFaqTitle").textContent = ar ? "❓ أسئلة شائعة" : "❓ FAQ";
+  document.getElementById("otherCalcsTitle").textContent = ar ? "🧮 حاسبات أخرى — فتح الحاسبات التفاعلية" : "🧮 Other Calculators — Instant Interactive Launch";
+  document.getElementById("otherCalcsDesc").textContent = ar
+    ? "اختر أي حاسبة لفتحها فوراً في نافذة الحساب أعلاه وتحديث النتائج لحظياً عند إدخال القيم:"
+    : "Select any calculator to open it immediately above and update results live as values change:";
+
+  document.getElementById("solarWorkshopTitle").textContent = ar
+    ? "☀️ الموارد — الورشة الهندسية لتركيب الألواح الشمسية (Solar PV Workshop)"
+    : "☀️ Resources — Solar PV Installation Engineering Workshop";
+  document.getElementById("solarWorkshopDesc").textContent = ar
+    ? "دليل عملي وموارد مرجعية لتصميم وتركيب أنظمة الألواح الشمسية للمرافق والمباني، من حصر الأحمال حتى التشغيل والاختبار:"
+    : "Practical reference guide for designing and installing solar PV systems in facilities, from load audit to commissioning:";
+  document.getElementById("btnOpenSolarCalc").textContent = ar ? "فتح حاسبة الطاقة الشمسية" : "Open Solar Calculator";
+
+  document.getElementById("savedTitle").textContent = ar ? "💾 سجل النتائج المحفوظة (localStorage)" : "💾 Saved Results Log (localStorage)";
+  document.getElementById("btnClearSaved").textContent = ar ? "مسح السجل" : "Clear Log";
+
+  document.getElementById("exit1_h").textContent = ar ? "1. الجاهزية التشغيلية" : "1. Operational Readiness";
+  document.getElementById("exit1_p").textContent = ar ? "تطبيق قوائم الفحص الوقائي والصيانة التصحيحية لضمان استمرارية المرافق دون توقف مفاجئ." : "Executing PM checklists and corrective maintenance to keep facilities running reliably.";
+  document.getElementById("exit2_h").textContent = ar ? "2. كفاءة الطاقة والأحمال" : "2. Energy & Load Efficiency";
+  document.getElementById("exit2_p").textContent = ar ? "موازنة الأحمال، تحسين معامل القدرة، تقليل هبوط الجهد، ورفع كفاءة المولدات والمضخات." : "Load balancing, power factor correction, voltage drop control, and generator/pump efficiency.";
+  document.getElementById("exit3_h").textContent = ar ? "3. السلامة والامتثال" : "3. Safety & Compliance";
+  document.getElementById("exit3_p").textContent = ar ? "الالتزام باشتراطات السلامة المهنية، تصاريح العمل (PTW)، ومعايير جودة الخدمات." : "Adhering to HSE rules, Permit-to-Work (PTW), and service quality standards.";
+  document.getElementById("exit4_h").textContent = ar ? "4. التوثيق ومؤشرات الأداء" : "4. Documentation & KPIs";
+  document.getElementById("exit4_p").textContent = ar ? "متابعة MTBF وMTTR والإتاحية وحفظ التقارير الحسابية للرجوع إليها عند المراجعة." : "Tracking MTBF, MTTR, and availability while keeping saved calculation records.";
+
+  document.getElementById("bnav_top").textContent = ar ? "الرئيسية" : "Home";
+  document.getElementById("bnav_srv").textContent = ar ? "الخدمات" : "Services";
+  document.getElementById("bnav_crs").textContent = ar ? "الدورات (13)" : "Courses (13)";
+  document.getElementById("bnav_calc").textContent = ar ? "الحاسبات" : "Calculators";
+}
+
+applyStaticTranslations();
+applyTheme(currentTheme);
+renderSolarWorkshop();
+renderCourses();
+selectCalculator("pfc", false);
+renderSavedResults();
+</script>
+</body>
+</html>
