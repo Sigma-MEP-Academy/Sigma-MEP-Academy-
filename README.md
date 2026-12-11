@@ -1,2 +1,2 @@
-# Sigma-MEP-Academy
-MEP Learning Academy 
+# Sigma-FM-Academy
+FM Learning Academy 
