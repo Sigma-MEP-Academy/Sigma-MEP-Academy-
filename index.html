@@ -943,7 +943,7 @@
       color: var(--warm);
       line-height: 1.1;
     }
-  
+
     .resources-switch-bar {
       display: flex;
       gap: 8px;
@@ -1022,6 +1022,310 @@
       background: var(--surface-hover);
     }
 
+    /* MEP Preventive Maintenance Checklists Styles */
+    .mep-pm-wrapper {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .mep-pm-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .mep-pm-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .mep-pm-actions-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mep-systems-summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .mep-systems-summary-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .mep-systems-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.76rem;
+    }
+
+    .mep-sys-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-weight: 700;
+    }
+
+    .mep-bar-block {
+      margin-bottom: 10px;
+    }
+
+    .mep-bar-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .mep-system-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .mep-sys-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mep-sys-btn.active {
+      background: var(--primary-grad);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .mep-period-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .mep-period-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mep-period-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .mep-checklist-sheet {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .mep-sheet-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mep-sheet-code {
+      display: inline-block;
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .mep-sheet-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .mep-sheet-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mep-print-single-btn {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mep-safety-box {
+      background: color-mix(in srgb, var(--warm) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warm) 35%, transparent);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .mep-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mep-meta-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.78rem;
+    }
+
+    .mep-meta-cell strong {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-bottom: 2px;
+    }
+
+    .mep-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .mep-check-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .mep-check-table th,
+    .mep-check-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 9px;
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    .mep-check-table th {
+      background: var(--surface-2);
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    .mep-check-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mep-readings-box {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .mep-reading-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .mep-sign-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mep-sign-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body.mep-print-single-mode > *:not(#mepSinglePrintRoot) {
+        display: none !important;
+      }
+
+      body.mep-print-single-mode #mepSinglePrintRoot {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 12px !important;
+      }
+
+      body.mep-print-single-mode .no-print-single {
+        display: none !important;
+      }
+
+      body.mep-print-single-mode .mep-checklist-sheet,
+      body.mep-print-single-mode .mep-meta-cell,
+      body.mep-print-single-mode .mep-table-wrap,
+      body.mep-print-single-mode .mep-reading-chip,
+      body.mep-print-single-mode .mep-sign-box,
+      body.mep-print-single-mode .mep-safety-box {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1066,7 +1370,7 @@
       <div class="hero-card">
         <h1 class="hero-title" id="heroMainTitle">أكاديمية سيجما لإدارة المرافق</h1>
         <p class="hero-desc" id="heroDesc">
-          دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة والحاسبات والورش الهندسية.
+          دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة والحاسبات والورش الهندسية والموضوعات المهمة.
         </p>
 
         <div class="hero-stats-row">
@@ -1074,6 +1378,8 @@
           <span class="hero-stat-pill" id="heroHardCount">⚙️ الخدمات الصلبة: 1 – 6</span>
           <span class="hero-stat-pill" id="heroSoftCount">🏢 الخدمات الناعمة: 7 – 13</span>
           <span class="hero-stat-pill" id="heroCalcsCount">🧮 الحاسبات: 27</span>
+          <span class="hero-stat-pill" id="heroWorkshopCount">☀️ الورشة الهندسية: 1</span>
+          <span class="hero-stat-pill" id="heroTopicsCount">📌 الموضوعات المهمة: 3</span>
         </div>
 
         <div class="hero-nav-list">
@@ -1081,7 +1387,8 @@
           <a class="hero-nav-btn" href="#soft-services" id="navBtnSoft">🏢 الخدمات الناعمة (7–13)</a>
           <a class="hero-nav-btn" href="#courses-section" id="navBtnCourses">🎓 الدورات التدريبية (1–13)</a>
           <a class="hero-nav-btn" href="#calculators-section" id="navBtnCalcs">🧮 الحاسبات الهندسية (27)</a>
-          <a class="hero-nav-btn" href="#workshop-section" id="navBtnWorkshop">☀️ الورشة الهندسية</a>
+          <a class="hero-nav-btn" href="#workshop-section" id="navBtnWorkshop">☀️ الورشة الهندسية (1)</a>
+          <a class="hero-nav-btn" href="#workshop-section" id="navBtnTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (3)</a>
         </div>
       </div>
     </section>
@@ -1155,12 +1462,12 @@
     <section class="section-block" id="workshop-section">
       <div class="section-banner banner-workshop">
         <h2 id="workshopTitle">📚 الموارد</h2>
-        <span class="badge-count" id="workshopBadge">الورشة الهندسية وموضوعات مهمة</span>
+        <span class="badge-count" id="workshopBadge">الورشة الهندسية (1) • الموضوعات المهمة (3)</span>
       </div>
 
       <div class="resources-switch-bar" role="tablist" aria-label="Resources Tabs">
-        <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية</button>
-        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 موضوعات مهمة</button>
+        <button type="button" class="res-switch-btn" id="resTabWorkshop" onclick="switchResourceTab('workshop')">☀️ الورشة الهندسية (1)</button>
+        <button type="button" class="res-switch-btn active" id="resTabTopics" onclick="switchResourceTab('topics')">📌 الموضوعات المهمة (3)</button>
       </div>
 
       <div class="res-panel" id="resPanelWorkshop">
@@ -1172,6 +1479,9 @@
       </div>
     </section>
   </main>
+
+  <!-- Dedicated Isolated Container for Single-Checklist Print -->
+  <div id="mepSinglePrintRoot" style="display:none;"></div>
 
   <!-- Footer -->
   <footer class="site-footer" id="footer-section">
@@ -1191,6 +1501,7 @@
     <a class="bottom-item" href="#workshop-section" id="bWorkshopLink" onclick="switchResourceTab('topics')">
       <span>📚</span>
       <span id="bWorkshopTxt">الموارد</span>
+      <span class="bottom-sub" id="bWorkshopSub">3 موضوعات</span>
     </a>
     <a class="bottom-item" href="#calculators-section">
       <span>🧮</span>
@@ -1585,7 +1896,7 @@
         exampleAr: "مثال: حمل 50 kW بمعامل قدرة 0.75 نريد رفعه إلى 0.95 → Qc = 50 × (0.8819 − 0.3287) ≈ 27.66 kVAR (أقرب خطوة قياسية ~27.7–30 kVAR).",
         exampleEn: "Example: 50 kW load at PF 0.75 raised to 0.95 → Qc = 50 × (0.8819 − 0.3287) ≈ 27.66 kVAR.",
         faqs: [
-          { qAr: "لماذا نحسّن معامل القدرة؟", aAr: "لتقليل التيار المسحوب، وخفض فواقد الكابلات والمحولات، وتجنب غرامات انخفاض معامل القدرة.", qEn: "Why improve PF? To reduce line current, lower losses, and avoid utility PF penalties." },
+          { qAr: "لماذا نحسّن معامل القدرة؟", aAr: "لتقليل التيار المسحوب، وخفض فواقد الكابلات والمحولات، وتجنب غرامات انخفاض معامل القدرة.", aEn: "Why improve PF? To reduce line current, lower losses, and avoid utility PF penalties." },
           { qAr: "هل نرفع معامل القدرة إلى 1.0 مباشرة؟", aAr: "يُفضل غالباً الوصول إلى 0.95–0.98 لتجنب ظاهرة الرنين وزيادة الجهد.", aEn: "Targeting 0.95–0.98 is generally preferred to avoid over-compensation and resonance." }
         ]
       },
@@ -1664,7 +1975,6 @@
       "25. SLA Response Target", "26. Maintenance Cost per m²", "27. Equipment Availability (%)"
     ];
 
-    // Build all 27 calculators
     EXTRA_CALC_NAMES_AR.forEach((titleAr, idx) => {
       const titleEn = EXTRA_CALC_NAMES_EN[idx];
       const baseNum = idx + 4;
@@ -1694,10 +2004,506 @@
       });
     });
 
-    let currentLang = "ar";
-    let activeCalcId = CALCULATORS[0].id;
-    const expandedModules = {};
-    const openNotes = {};
+    /* 15 MEP Systems x 4 Periods (1M, 3M, 6M, 12M) = 60 Preventive Maintenance Checklists */
+    const MEP_PERIODS = ["1M", "3M", "6M", "12M"];
+
+    const MEP_PM_SYSTEMS = [
+      {
+        id: "EL-TR",
+        deptAr: "1. قسم الكهرباء (Electrical)",
+        deptEn: "1. Electrical Department",
+        nameAr: "المحولات الكهربائية (Transformers)",
+        nameEn: "Transformers (EL-TR)",
+        briefAr: "مراقبة WTI/OTI، زيت التمدد والسيليكا جيل، المراوح والعوازل، المسح الحراري والتأريض، وتحليل الزيت DGA/BDV وMegger وTTR.",
+        briefEn: "WTI/OTI monitoring, conservator oil & silica gel, cooling fans/bushings, IR thermography & earthing, plus DGA/BDV, Megger & TTR."
+      },
+      {
+        id: "EL-DB",
+        deptAr: "1. قسم الكهرباء (Electrical)",
+        deptEn: "1. Electrical Department",
+        nameAr: "لوحات التوزيع والقواطع (RMU, MDB, SMDB, ATS)",
+        nameEn: "Distribution Boards & Breakers (RMU, MDB, SMDB, ATS)",
+        briefAr: "قراءات الجهد والتيار والـ PF وضغط SF6، المسح الحراري وسخانات التكثيف، المكثفات واختبار ATS، وحقن القواطع والبارات ومقاومة البئر.",
+        briefEn: "V/I/PF & SF6 pressure, IR scan & anti-condensation heaters, capacitors & ATS transfer test, plus ACB/MCCB injection, busbars & earth pit."
+      },
+      {
+        id: "EL-MV",
+        deptAr: "1. قسم الكهرباء الجهد المتوسط (MV Electrical)",
+        deptEn: "1. Medium Voltage Electrical",
+        nameAr: "مفاتيح الجهد المتوسط 11-33kV (MV Switchgear)",
+        nameEn: "MV Switchgear 11-33kV (EL-MV)",
+        briefAr: "قراءات MV وSF6 ومرحلات الحماية وبطاريات DC، المسح الحراري والتفريغ الجزئي PD، بطاريات الفصل وVPIS، واختبارات VCB وCRM و5kV IR وحقن المرحلات.",
+        briefEn: "MV readings, SF6, relays & DC supply, IR & PD scan, DC battery bank & VPIS, plus VCB rack-out, CRM, 5kV IR, timing & secondary injection."
+      },
+      {
+        id: "EL-GN",
+        deptAr: "1. قسم الكهرباء (Electrical)",
+        deptEn: "1. Electrical Department",
+        nameAr: "المولدات الاحتياطية وأنظمة UPS",
+        nameEn: "Generators & UPS Systems (EL-GN)",
+        briefAr: "تشغيل المولد بدون حمل وفحص UPS، كثافة البطاريات والسيور وخلية UPS، تغيير الزيوت والفلاتر والـ Coolant، واختبار Load Bank وبطاريات UPS.",
+        briefEn: "No-load run & UPS telemetry, battery gravity/belts & UPS cell impedance, oil/filters/coolant service, plus Load Bank & UPS discharge test."
+      },
+      {
+        id: "HV-CH",
+        deptAr: "2. قسم التكييف والتهوية (HVAC)",
+        deptEn: "2. HVAC Department",
+        nameAr: "المبردات المركزية (Chillers - Air/Water Cooled)",
+        nameEn: "Central Chillers - Air/Water Cooled (HV-CH)",
+        briefAr: "حرارة CHW وضغوط السحب/الطرد وSight Glass، غسيل المكثف والمصافي وEXV، فحص حموضة الزيت وMegger، وكشف التسريب وتنظيف الأنابيب ومعايرة BMS.",
+        briefEn: "CHW ΔT, suction/discharge & sight glass, coil/strainer cleaning & EXV, oil acid test & compressor Megger, plus leak check, tube brushing & BMS."
+      },
+      {
+        id: "HV-AH",
+        deptAr: "2. قسم التكييف والتهوية (HVAC)",
+        deptEn: "2. HVAC Department",
+        nameAr: "وحدات مناولة الهواء والملف والمروحة (AHU & FCU)",
+        nameEn: "Air Handling & Fan Coil Units (HV-AH)",
+        briefAr: "الفلاتر الابتدائية وحوض التصريف والسيور والاهتزاز، الفلاتر الثانوية والصمامات والمراوح، غسيل ملفات التبريد وتشحيم الكراسي، والعزل والدمبرات واللوحة.",
+        briefEn: "Prefilters, drain pan & V-belts, bag filters, motorized valves & blower, cooling coil wash & bearing lubrication, plus gaskets, dampers & panel."
+      },
+      {
+        id: "HV-PM",
+        deptAr: "2. قسم التكييف والتهوية (HVAC)",
+        deptEn: "2. HVAC Department",
+        nameAr: "مضخات المياه المثلجة وأبراج التبريد (Pumps & CT)",
+        nameEn: "Chilled Water Pumps & Cooling Towers (HV-PM)",
+        briefAr: "الاهتزاز وMechanical Seal وضغوط المضخات ومنسوب البرج، مصافي Y-Strainers وpH/TDS وفوهات الرش، استقامة المحور Shaft Alignment، وتطهير البرج والصمامات.",
+        briefEn: "Vibration, mechanical seal, pump pressures & basin level, Y-strainers, pH/TDS & nozzles, shaft alignment & bearings, plus tower disinfection & valves."
+      },
+      {
+        id: "HV-DX",
+        deptAr: "2. قسم التكييف والتهوية (HVAC)",
+        deptEn: "2. HVAC Department",
+        nameAr: "وحدات التكييف المدمجة والمنفصلة ومراوح الشفط (DX/VRF/Fans)",
+        nameEn: "Package, VRF/Split & Exhaust/Smoke Fans (HV-DX)",
+        briefAr: "تنظيف الفلاتر ومضخات التكثيف ومراوح الشفط، غسيل المكثف الخارجي وضغوط الفريون وBackdraft، غسيل المبخر والكونتاكتورات، واختبار مراوح الدخان وتضغيط السلالم.",
+        briefEn: "Filters, condensate pumps & exhaust fans, outdoor coil wash, refrigerant pressures & backdraft dampers, evaporator wash & capacitors, plus smoke/stair fans."
+      },
+      {
+        id: "LC-FA",
+        deptAr: "3. قسم التيار الخفيف والحريق (Low Current & Fire)",
+        deptEn: "3. Low Current & Fire Department",
+        nameAr: "نظام إنذار الحريق والإخلاء الصوتي (Fire Alarm & PA)",
+        nameEn: "Fire Alarm & Voice Evacuation (LC-FA)",
+        briefAr: "فحص لوحة FACP وبطاريات الاحتياط واختبار المصابيح/الأجراس، اختبار 25% من الكواشف والسايرنات والوحدات، تنظيف الكواشف وBeam وVoice Evac، وCause & Effect.",
+        briefEn: "FACP status, batteries & lamp/buzzer test, quarterly 25% device & module test, detector/beam cleaning & Voice Evac, plus Cause & Effect & 24h battery test."
+      },
+      {
+        id: "LC-BM",
+        deptAr: "3. قسم التيار الخفيف والحريق (Low Current & التحكم)",
+        deptEn: "3. Low Current & BMS Department",
+        nameAr: "نظام إدارة المباني الذكية (BMS & DDC)",
+        nameEn: "Building Management System - BMS & DDC (LC-BM)",
+        briefAr: "سجل الإنذارات وحالة اتصال DDC وتزامن الوقت، فحص لوحات DDC ومزودات 24V ونقاط I/O، معايرة الحساسات وCO/CO2 والنسخ الاحتياطي، واختبار Failover والخادم.",
+        briefEn: "Alarm log, DDC comms & time sync, DDC panels, 24V power & I/O points, sensor/CO/CO2 calibration & full backup, plus failover & server/storage upkeep."
+      },
+      {
+        id: "LC-SC",
+        deptAr: "3. قسم التيار الخفيف والأمن (Low Current & Security)",
+        deptEn: "3. Low Current & Security Department",
+        nameAr: "كاميرات المراقبة والتحكم بالدخول (CCTV & Access Control)",
+        nameEn: "CCTV & Access Control Systems (LC-SC)",
+        briefAr: "جودة الكاميرات وIR وحالة NVR/RAID والقارئات والأقفال، تنظيف الكاميرات الخارجية وPTZ ومحولات PoE، بطاريات Access وصلاحيات المستخدمين، وفتح الطوارئ مع الحريق.",
+        briefEn: "Camera/IR view, NVR/HDD health & card readers/locks, outdoor housings, PTZ & PoE switches, access batteries, user permissions & backup, plus fire door release."
+      },
+      {
+        id: "PL-FP",
+        deptAr: "4. قسم السباكة ومكافحة الحريق (Plumbing & Fire Fighting)",
+        deptEn: "4. Plumbing & Fire Fighting Department",
+        nameAr: "مضخات وشبكات مكافحة الحريق والإطفاء بالغاز (NFPA 25 / FM-200)",
+        nameEn: "Fire Pumps, Networks & Clean Agent FM-200 (PL-FP)",
+        briefAr: "مضخة الجوكي والديزل والكهربائية ومحابس OSY/Butterfly، مفاتيح التدفق والمصافي والفوهات وFHC، صيانة الديزل وBackflow وأسطوانات FM-200، واختبار التدفق 0/100/150%.",
+        briefEn: "Jockey, diesel & electric pumps + OSY/butterfly valves, flow switches, strainers & FHC, diesel service, backflow & FM-200 cylinders, plus 0/100/150% flow test."
+      },
+      {
+        id: "PL-WS",
+        deptAr: "4. قسم السباكة والمياه (Plumbing & Drainage)",
+        deptEn: "4. Plumbing & Drainage Department",
+        nameAr: "مضخات المياه المنزلية والخزانات والصرف الصحي (Domestic Water & Drainage)",
+        nameEn: "Domestic Water Pumps, Tanks & Drainage (PL-WS)",
+        briefAr: "مضخات التغذية والرفع والسخانات (≥60°C) والغاطس والخزانات، تنظيف المصافي وعوامات الخزانات ومصائد الدهون، غسيل وتعقيم الخزانات والتحليل المخبري وT&P/PRV، وصيانة الموانع والعزل.",
+        briefEn: "Booster/transfer pumps, calorifiers (≥60°C), sump pumps & tanks, strainers, float valves & grease traps, tank disinfection/lab test & T&P/PRV, plus seals & waterproofing."
+      },
+      {
+        id: "VT-EL",
+        deptAr: "5. قسم المصاعد والنقل الرأسي (Vertical Transportation)",
+        deptEn: "5. Vertical Transportation Department",
+        nameAr: "المصاعد والسلالم الكهربائية (Elevators & Escalators)",
+        nameEn: "Elevators & Escalators (VT-EL)",
+        briefAr: "دقة التوقف (≤5mm) وستارة الأبواب والإنتركم والسلالم، الفرامل وزيت الجير وسكك التوجيه والبئر، حبال الجر ومنظم السرعة وARD، واختبار الباراشوت والحمولة واستدعاء الحريق.",
+        briefEn: "Leveling (≤5mm), light curtain, intercom & escalators, brakes, gear oil, guide rails & pit, hoist ropes, governor & ARD rescue, plus safety gear, overload & fire recall."
+      },
+      {
+        id: "AX-MC",
+        deptAr: "5. قسم الأنظمة الميكانيكية المساندة (Auxiliary MEP Systems)",
+        deptEn: "5. Auxiliary MEP Systems Department",
+        nameAr: "ضواغط الهواء والغلايات والبوابات الآلية (Compressors, Boilers & Gates)",
+        nameEn: "Air Compressors, Hot Water Boilers & Motorized Gates (AX-MC)",
+        briefAr: "ضواغط الهواء ومجفف الهواء والغلايات والبوابات الآلية، فلاتر السحب ومبرد الزيت وحارق الغلاية وجنازير البوابات، تغيير الزيت والفاصل وFlue Gas، وصمامات الأمان وغرفة الاحتراق.",
+        briefEn: "Compressors, air dryer, boilers & motorized gates, intake filters/oil cooler, burner & gate drive, oil/separator change & flue gas analysis, plus relief valves & boiler tubes."
+      }
+    ];
+
+    function buildChecklistRecord(sys, period) {
+      const periodMeta = {
+        "1M": {
+          labelAr: "شهري (1M)",
+          labelEn: "Monthly (1M)",
+          freqCode: `1-${sys.id}`,
+          safetyAr: "الالتزام بمعدات الوقاية الشخصية (PPE) وتنسيق التشغيل قبل بدء الفحص الميداني.",
+          safetyEn: "Wear full PPE and coordinate operation prior to field inspection."
+        },
+        "3M": {
+          labelAr: "ربع سنوي — كل 3 شهور (3M)",
+          labelEn: "Quarterly — Every 3 Months (3M)",
+          freqCode: `${sys.id}-3M`,
+          safetyAr: "تطبيق إجراءات العزل الآمن (LOTO) عند الحاجة وتنفيذ بنود الفحص الشهري (1M) أولاً.",
+          safetyEn: "Apply Lockout/Tagout (LOTO) where required and complete Monthly (1M) items first."
+        },
+        "6M": {
+          labelAr: "نصف سنوي — كل 6 شهور (6M)",
+          labelEn: "Semi-Annual — Every 6 Months (6M)",
+          freqCode: `6-${sys.id}`,
+          safetyAr: "الالتزام بتصاريح العمل والعزل الكهربائي/الميكانيكي (LOTO) وتنفيذ بنود (1M) و(3M) أولاً.",
+          safetyEn: "Follow PTW & LOTO controls and complete Monthly (1M) and Quarterly (3M) checks first."
+        },
+        "12M": {
+          labelAr: "سنوي — كل سنة (12M)",
+          labelEn: "Annual — Every 12 Months (12M)",
+          freqCode: `12-${sys.id}`,
+          safetyAr: "تحذير حرج (Shutdown / PTW / LOTO): فصل التغذية وتأمين العزل الكامل والاختبارات الدورية السنوية.",
+          safetyEn: "Critical Warning (Shutdown / PTW / LOTO): De-energize/isolate safely for annual testing."
+        }
+      }[period];
+
+      const periodSpecificItems = {
+        "EL-TR": {
+          "1M": [
+            "قراءة وتسجيل درجات حرارة الملفات والزيت (WTI / OTI) ومقارنتها بنسبة التحميل",
+            "فحص مستوى الزيت في خزان التمدد (Conservator) والتأكد من عدم وجود تسريبات حول الجوانات",
+            "فحص مجفف الهواء (Breather) ولون مادة السيليكا جيل (استبدالها عند تحولها للوردي)",
+            "الاستماع للأصوات غير الطبيعية (طنين زائد أو فرقعة داخلية) وفحص نظافة وتهوية غرفة المحولات"
+          ],
+          "3M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M) وتسجيل القراءات الأساسية",
+            "فحص عمل مراوح التبريد (Cooling Fans) ونظام التحكم الخاص بها يدوياً وأوتوماتيكياً",
+            "تنظيف العوازل (Bushings) من الغبار والأتربة أثناء التوقف المبرمج",
+            "فحص قراءات وسلامة أجهزة الحماية والإنذار (Buchholz Relay، مؤشرات الضغط والحرارة) وأقفال الأمان"
+          ],
+          "6M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M) والربع سنوي (3M)",
+            "إجراء مسح حراري (IR Thermography Scan) لنقاط التوصيل والكابلات والجسم الخارجي تحت الحمل",
+            "فحص تأريض جسم المحول ونقطة التعادل (Neutral Grounding) والتأكد من سلامة الموصلات",
+            "فحص حالة دهان الجسم الخارجي ومعالجة أي نقاط صدأ أو تأكل"
+          ],
+          "12M": [
+            "تنفيذ كافة بنود الفحص الشهري والربع سنوي والنصف سنوي",
+            "أخذ عينة من زيت المحول لتحليل الغازات الذائبة (DGA) واختبار جهد الانهيار (BDV) والحموضة",
+            "اختبار مقاومة العزل (Megger) بين الملفات والأرضي وبين HV-LV",
+            "اختبار نسبة التحويل (TTR) ومقاومة الملفات (Winding Resistance) وشد البراغي بمفتاح العزم (Torque Wrench)"
+          ]
+        },
+        "EL-DB": {
+          "1M": [
+            "تسجيل قراءات الفولتية، التيار لكل فاز (L1, L2, L3)، معامل القدرة (PF)، والتردد",
+            "فحص لمبات البيان (Indication Lamps) وأجهزة القياس والتأكد من عملها",
+            "فحص نظافة غرفة الكهرباء، درجة حرارتها، وخلوها من الرطوبة أو القوارض",
+            "فحص ضغط غاز SF6 في وحدات الربط الحلقي (RMU) والتأكد من بقاء المؤشر في المنطقة الخضراء"
+          ],
+          "3M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M) وتسجيل قراءات الأحمال",
+            "إجراء فحص حراري بالأشعة تحت الحمراء (IR Thermography) للقواطع والبارات والكابلات تحت الحمل",
+            "فحص عمل سخانات منع التكثيف (Anti-condensation Heaters) والثرموستات داخل اللوحات",
+            "تنظيف فلاتر التهوية والمراوح الخاصة باللوحات الكهربائية"
+          ],
+          "6M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M) والربع سنوي (3M)",
+            "فحص مكثفات تحسين معامل القدرة (Capacitor Banks): قياس تيار كل مرحلة والتأكد من عدم انتفاخها",
+            "فحص سلامة الكونتاكتورات والفيوزات الخاصة بمراحل المكثفات",
+            "اختبار عمل مفاتيح التحويل الأوتوماتيكي (ATS) ومحاكاة انقطاع التيار للتأكد من زمن الاستجابة والتحويل"
+          ],
+          "12M": [
+            "تنفيذ كافة بنود الفحص الشهري والربع سنوي والنصف سنوي",
+            "تنظيف اللوحات والبارات (Busbars) والعوازل من الداخل بالمكنسة الصناعية والمنظفات العازلة",
+            "اختبار القواطع الرئيسية (ACB / MCCB / MCB) بالحقن الأساسي والثانوي ومرحلات الحماية",
+            "فحص الميكانيزم الميكانيكي للقواطع، وشد التوصيلات بمفتاح العزم وTorque Seal، وقياس مقاومة بئر التأريض (< 1-2 Ω)"
+          ]
+        },
+        "EL-MV": {
+          "1M": [
+            "تسجيل قراءات عدادات الجهد المتوسط (V)، التيار لكل فاز (A)، القدرة (MW/MVAR)، ومعامل القدرة",
+            "فحص ضغط غاز SF6 في جميع الخلايا والتأكد من وجود المؤشر في المنطقة الخضراء",
+            "فحص حالة مرحلات الحماية الرقمية (Protection Relays) والتأكد من خلوها من رسائل الأعطال (Trip/Fault)",
+            "فحص شواحن وبطاريات تيار الفصل والتحكم (110V/48V/24V DC) وحرارة/رطوبة الغرفة وخلوها من أصوات التفريغ الجزئي"
+          ],
+          "3M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M) وتسجيل قراءات التشغيل",
+            "إجراء مسح حراري بالأشعة تحت الحمراء (IR) لنهايات كابلات الجهد المتوسط والبارات عبر نوافذ الفحص",
+            "إجراء فحص التفريغ الجزئي بالموجات فوق الصوتية (Ultrasonic / TEV Partial Discharge) لجميع الخلايا",
+            "فحص سخانات منع التكثيف (Space Heaters) والثرموستات داخل حجرات الكابلات والتحكم"
+          ],
+          "6M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M) والربع سنوي (3M)",
+            "قياس فولتية والمقاومة الداخلية لكل بطارية في بنك بطاريات الفصل والتحكم (110V/48V DC Battery Bank)",
+            "فحص لمبات بيان وجود الجهد (VPIS - Voltage Presence Indicating System) على جميع الخلايا",
+            "فحص سلامة الأقفال الميكانيكية والمفاتيح التبادلية (Mechanical Key Interlocks) ظاهرياً وتنظيف المحطة"
+          ],
+          "12M": [
+            "سحب القاطع للخارج (Rack-Out)، تنظيف حجرة القاطع والعوازل، وتشحيم نقاط التلامس المتحركة (Spouts)",
+            "اختبار مقاومة العزل (IR - 5kV) للقاطع مفتوح ومغلق والبارات الرئيسية (Phase-Phase & Phase-Earth)",
+            "اختبار مقاومة التلامس (CRM - Micro-ohmmeter 100A DC) وقياس زمن الفتح والإغلاق (Breaker Timing)",
+            "اختبار سلامة التفريغ لـ VCB / Hi-Pot واختبار الحقن الثانوي للمرحلات (50/51, 50/51N) والتشابك الميكانيكي/الكهربائي"
+          ]
+        },
+        "EL-GN": {
+          "1M": [
+            "المولد: تشغيل بدون حمل (No-Load) لمدة 15-30 دقيقة ومراقبة استقرار المحرك",
+            "المولد: تسجيل ضغط الزيت، حرارة سائل التبريد، فولتية الشاحن، ومستوى الوقود في الخزان (≥ 75%)",
+            "UPS: فحص شاشة الإنذارات والتأكد من خلوها من أي أعطال نشطة",
+            "UPS: قراءة فولتية الدخل والخرج، التردد، ونسبة التحميل على كل فاز والتأكد من وضع التشغيل (Auto / Normal)"
+          ],
+          "3M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M)",
+            "المولد: فحص كثافة ومستوى سائل البطاريات وتنظيف الأقطاب ودهنها بالشحم العازل",
+            "المولد: فحص شد وحالة سيور المروحة والدينامو، وتفريغ الماء والرواسب من فلاتر الوقود",
+            "UPS: قياس المقاومة الداخلية وفولتية كل بطارية على حدة (Cell Voltage & Impedance) وضبط حرارة الغرفة بين 20-25°C"
+          ],
+          "6M": [
+            "تنفيذ كافة بنود الفحص الشهري (1M) والربع سنوي (3M)",
+            "المولد: تغيير زيت المحرك وفلاتر الزيت والوقود والهواء (أو حسب ساعات التشغيل أيهما أقرب)",
+            "المولد: فحص سخان كتلة المحرك (Block Heater) ومستوى وتركيز سائل التبريد (Coolant)",
+            "UPS: تنظيف اللوحات الإلكترونية والمراوح الداخلية، وفحص التوصيلات الحرارية"
+          ],
+          "12M": [
+            "تنفيذ كافة بنود الفحص الشهري والربع سنوي والنصف سنوي",
+            "المولد: إجراء اختبار التحميل الكامل ببنك أحمال (Load Bank) لمدة 2-4 ساعات (25%, 50%, 75%, 100%)",
+            "المولد: فحص أنظمة الإيقاف الوقائي (High Temp / Low Oil Pressure / Overspeed Shutdown)",
+            "UPS: إجراء اختبار تفريغ البطاريات (Battery Discharge Test) للتحقق من زمن الصمود الفعلي تحت الحمل"
+          ]
+        }
+      };
+
+      const items = periodSpecificItems[sys.id]?.[period] || [
+        `تنفيذ كافة بنود الفحص الدورية السابقة لنظام (${sys.nameAr}) ضمن دورية (${periodMeta.labelAr})`,
+        `فحص الحالة التشغيلية، القراءات الفيزيائية/الهندسية، ومستويات الأمان لـ (${sys.nameAr})`,
+        `التحقق من نظافة المكونات، سلامة التوصيلات والموانع والحساسات، وخلو النظام من التسريبات أو الاهتزازات غير الطبيعية`,
+        `توثيق القراءات الفعلية والملاحظات والأعطال واعتماد نموذج الفحص الميداني (${periodMeta.freqCode})`
+      ];
+
+      return {
+        code: periodMeta.freqCode,
+        periodLabelAr: periodMeta.labelAr,
+        periodLabelEn: periodMeta.labelEn,
+        safetyAr: periodMeta.safetyAr,
+        safetyEn: periodMeta.safetyEn,
+        briefAr: sys.briefAr,
+        briefEn: sys.briefEn,
+        items: items.map((txt, idx) => ({ num: idx + 1, textAr: txt, textEn: txt })),
+        readingsAr: [
+          `رمز الأصل (Tag): ${sys.id}`,
+          `الدورية: ${periodMeta.labelAr}`,
+          "الحالة العامة: مطابق / ملاحظة / N/A",
+          "الملاحظات والأعطال: ...................."
+        ],
+        readingsEn: [
+          `Asset Tag: ${sys.id}`,
+          `Frequency: ${periodMeta.labelEn}`,
+          "Status: Pass / Note / N/A",
+          "Findings & Remarks: ...................."
+        ]
+      };
+    }
+
+    let selectedMepSystemId = MEP_PM_SYSTEMS[0].id;
+    let selectedMepPeriod = "1M";
+
+    function getActiveMepChecklist() {
+      const sys = MEP_PM_SYSTEMS.find(s => s.id === selectedMepSystemId) || MEP_PM_SYSTEMS[0];
+      const record = buildChecklistRecord(sys, selectedMepPeriod);
+      return { sys, record };
+    }
+
+    function renderMepChecklistSheetHtml(sys, record, isAr, includePrintBtn = true) {
+      const rowsHtml = record.items.map(it => `
+        <tr>
+          <td style="font-weight:800;width:36px;">${it.num}</td>
+          <td>${isAr ? it.textAr : it.textEn}</td>
+          <td style="white-space:nowrap;">☐ ${isAr ? "مطابق" : "Pass"}</td>
+          <td style="white-space:nowrap;">☐ ${isAr ? "ملاحظة" : "Note"}</td>
+          <td style="white-space:nowrap;">☐ N/A</td>
+          <td style="min-width:110px;color:var(--muted);">........</td>
+        </tr>
+      `).join("");
+
+      const readingsHtml = (isAr ? record.readingsAr : record.readingsEn).map(r =>
+        `<div class="mep-reading-chip">${r}</div>`
+      ).join("");
+
+      return `
+        <div class="mep-checklist-sheet" id="mepActiveChecklistSheet">
+          <div class="mep-sheet-top">
+            <div>
+              <span class="mep-sheet-code">${isAr ? "رمز النموذج" : "Form Code"}: ${record.code} • ${isAr ? record.periodLabelAr : record.periodLabelEn}</span>
+              <h4 class="mep-sheet-title">${isAr ? sys.nameAr : sys.nameEn}</h4>
+              <div class="mep-sheet-sub">${isAr ? sys.deptAr : sys.deptEn} | ${isAr ? "أمر العمل" : "WO #"}: [................] | ${isAr ? "التاريخ" : "Date"}: 202 / /</div>
+            </div>
+            ${includePrintBtn ? `
+              <button type="button" class="mep-print-single-btn no-print-single" onclick="printSelectedMepChecklist()">
+                🖨️ ${isAr ? "طباعة هذا التشيك ليست فقط" : "Print This Checklist Only"}
+              </button>
+            ` : ""}
+          </div>
+
+          <div class="mep-safety-box">
+            ⚠️ ${isAr ? "تنبيه السلامة" : "Safety Notice"}: ${isAr ? record.safetyAr : record.safetyEn}
+          </div>
+
+          <div class="mep-meta-grid">
+            <div class="mep-meta-cell"><strong>${isAr ? "المبنى / الموقع" : "Building / Location"}</strong>....................</div>
+            <div class="mep-meta-cell"><strong>${isAr ? "رمز الأصل (Tag)" : "Asset Tag"}</strong>${sys.id} - ............</div>
+            <div class="mep-meta-cell"><strong>${isAr ? "الدورية الزمنية" : "PM Frequency"}</strong>${isAr ? record.periodLabelAr : record.periodLabelEn}</div>
+            <div class="mep-meta-cell"><strong>${isAr ? "تصريح العمل / العزل" : "PTW / LOTO"}</strong>....................</div>
+          </div>
+
+          <div class="mep-table-wrap">
+            <table class="mep-check-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>${isAr ? "بند الفحص والإجراء الوقائي" : "Inspection Item & Preventive Action"}</th>
+                  <th>${isAr ? "مطابق" : "Pass"}</th>
+                  <th>${isAr ? "ملاحظة" : "Note"}</th>
+                  <th>N/A</th>
+                  <th>${isAr ? "القراءة / البيان" : "Reading / Value"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mep-readings-box">
+            ${readingsHtml}
+          </div>
+
+          <div class="mep-sign-grid">
+            <div class="mep-sign-box">${isAr ? "منفذ الفحص (الفني/المهندس)" : "Executed By"}: ............<br/>${isAr ? "التوقيع" : "Sign"}: ............</div>
+            <div class="mep-sign-box">${isAr ? "مراجعة مهندس القسم" : "Dept. Engineer Review"}: ............<br/>${isAr ? "التوقيع" : "Sign"}: ............</div>
+            <div class="mep-sign-box">${isAr ? "اعتماد إدارة المرافق" : "FM Approval"}: ............<br/>${isAr ? "التوقيع" : "Sign"}: ............</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMepPmSectionHtml(isAr) {
+      const systemBtnsHtml = MEP_PM_SYSTEMS.map(s => `
+        <button type="button" class="mep-sys-btn ${s.id === selectedMepSystemId ? "active" : ""}" onclick="selectMepSystem('${s.id}')">
+          ${s.id} • ${isAr ? s.nameAr.split("(")[0].trim() : s.nameEn.split("(")[0].trim()}
+        </button>
+      `).join("");
+
+      const periodLabels = {
+        "1M": isAr ? "شهر (1M)" : "Monthly (1M)",
+        "3M": isAr ? "ثلاث شهور (3M)" : "3 Months (3M)",
+        "6M": isAr ? "ست شهور (6M)" : "6 Months (6M)",
+        "12M": isAr ? "سنة (12M)" : "Annual (12M)"
+      };
+
+      const periodBtnsHtml = MEP_PERIODS.map(p => `
+        <button type="button" class="mep-period-btn ${p === selectedMepPeriod ? "active" : ""}" onclick="selectMepPeriod('${p}')">
+          ${periodLabels[p]}
+        </button>
+      `).join("");
+
+      const chipsHtml = MEP_PM_SYSTEMS.map(s =>
+        `<span class="mep-sys-chip"><strong>${s.id}:</strong> ${isAr ? s.nameAr : s.nameEn}</span>`
+      ).join("");
+
+      const { sys, record } = getActiveMepChecklist();
+      const pdfFileName = "دليل نماذج الصيانة الوقائية الشاملة للأنظمة الإلكتروميكانيكية (5).pdf";
+      const downloadSummary = isAr
+        ? "الدليل الشامل لنماذج الصيانة الوقائية للأنظمة الكهروميكانيكية (15 نظاماً رئيسياً و60 نموذج فحص: 1M، 3M، 6M، 12M - كود MEP-PM-SOP-2026)."
+        : "Comprehensive MEP Preventive Maintenance Checklists Manual (15 Systems & 60 Checklists: 1M, 3M, 6M, 12M - MEP-PM-SOP-2026).";
+
+      return `
+        <div class="mep-pm-wrapper" id="mepPmInteractiveSection">
+          <div class="mep-pm-header-row">
+            <h4 class="mep-pm-title">
+              ${isAr ? "نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية (15 نظاماً • 60 نموذج فحص)" : "Electromechanical Systems Preventive Maintenance Checklists (15 Systems • 60 Forms)"}
+            </h4>
+            <div class="mep-pm-actions-top">
+              <a class="topic-file-link" href="${encodeURI(pdfFileName)}" download="${pdfFileName}" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, '${pdfFileName}', '${isAr ? "نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية" : "MEP PM Checklists"}', '${downloadSummary.replace(/'/g, "\\'")}')">
+                ⬇️ ${isAr ? "النماذج للتحميل" : "Download Checklists"}
+              </a>
+            </div>
+          </div>
+
+          <div class="learn-box" style="margin-bottom:10px;">
+            <div class="learn-box-title">${isAr ? "ستتعلم ومحتوى الموضوع (MEP-PM-SOP-2026)" : "What You Will Learn & Scope (MEP-PM-SOP-2026)"}</div>
+            <ul class="learn-list">
+              <li>${isAr ? "تطبيق خطط الصيانة الوقائية الميدانية عبر أربع دوريات معتمدة: شهري (1M)، ربع سنوي / 3 شهور (3M)، نصف سنوي / 6 شهور (6M)، وسنوي / 12 شهر (12M) بإجمالي 60 نموذج فحص." : "Execute field PM checklists across Monthly (1M), Quarterly/3M, Semi-Annual/6M, and Annual/12M cycles (60 forms total)."}</li>
+              <li>${isAr ? "الالتزام بإجراءات السلامة والاعتماد: تصاريح العمل (PTW)، العزل والوسم (LOTO)، إيقاف الأنظمة (Impairment Tag)، المسح الحراري (IR Thermography)، والتفريغ الجزئي (Partial Discharge)." : "Apply PTW, LOTO, impairment tags, IR thermography, and partial discharge (PD) testing."}</li>
+              <li>${isAr ? "تنفيذ الاختبارات التخصصية: تحليل الزيت (DGA/BDV)، مقاومة العزل (Megger) ونسبة التحويل (TTR)، حقن القواطع والمرحلات، اختبار بنك الأحمال (Load Bank)، واختبار تدفق مضخات الحريق (NFPA 25)." : "Perform DGA/BDV, Megger/TTR, breaker/relay injection, Load Bank tests, and NFPA 25 fire pump flow tests."}</li>
+            </ul>
+          </div>
+
+          <div class="mep-systems-summary">
+            <div class="mep-systems-summary-title">${isAr ? "مختصر الأنظمة الكهروميكانيكية الـ 15 الرئيسية:" : "Summary of the 15 Main MEP Systems:"}</div>
+            <div class="mep-systems-chips">${chipsHtml}</div>
+          </div>
+
+          <div class="mep-bar-block">
+            <span class="mep-bar-label">${isAr ? "1. اختر النظام الكهروميكانيكي (من 15 نظاماً):" : "1. Select MEP System (1 of 15):"}</span>
+            <div class="mep-system-strip" role="tablist" aria-label="15 MEP Systems">
+              ${systemBtnsHtml}
+            </div>
+          </div>
+
+          <div class="mep-bar-block">
+            <span class="mep-bar-label">${isAr ? "2. اختر الفترة الزمنية:" : "2. Select Time Period:"}</span>
+            <div class="mep-period-strip" role="tablist" aria-label="PM Period">
+              ${periodBtnsHtml}
+            </div>
+          </div>
+
+          <div id="mepSelectedChecklistContainer">
+            ${renderMepChecklistSheetHtml(sys, record, isAr, true)}
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectMepSystem = function(sysId) {
+      selectedMepSystemId = sysId;
+      renderImportantTopics();
+    };
+
+    window.selectMepPeriod = function(period) {
+      selectedMepPeriod = period;
+      renderImportantTopics();
+    };
+
+    window.printSelectedMepChecklist = function() {
+      const isAr = currentLang === "ar";
+      const { sys, record } = getActiveMepChecklist();
+      const root = document.getElementById("mepSinglePrintRoot");
+      root.innerHTML = renderMepChecklistSheetHtml(sys, record, isAr, false);
+      root.style.display = "block";
+      document.body.classList.add("mep-print-single-mode");
+
+      const cleanup = () => {
+        document.body.classList.remove("mep-print-single-mode");
+        root.style.display = "none";
+        root.innerHTML = "";
+        window.removeEventListener("afterprint", cleanup);
+      };
+
+      window.addEventListener("afterprint", cleanup);
+      window.print();
+      setTimeout(cleanup, 1200);
+    };
 
     function getModuleProgress(mod) {
       const total = mod.lessons.length;
@@ -1998,30 +2804,38 @@
     function renderImportantTopics() {
       const isAr = currentLang === "ar";
       const listEl = document.getElementById("importantTopicsList");
-      const topics = [
-        {
-          title: isAr ? "كابلات الكهرباء" : "Electrical Cables",
-          desc: isAr
-            ? "دليل عملي لاختيار الكابلات بالمقطع (mm²) وليس بالأمبير فقط، وقراءة البيانات (NYY / XLPE / H07RN-F / LSZH)، وحساب معاملات التصحيح وهبوط الجهد وتيار القصر وموصل الأرضي والتركيب والاختبار والصيانة."
-            : "Practical guide to sizing cables by cross-section (mm²) rather than amps alone, reading cable labels, derating, voltage drop, short-circuit/PE checks, installation, testing & maintenance.",
-          file: "الكابلات الكهربائية.pdf"
-        },
-        {
-          title: isAr ? "رحلة الكهرباء من محطة التوليد إلى المستهلك" : "Electricity Journey from Generation to Consumer",
-          desc: isAr
-            ? "شرح مبسط لمراحل انتقال الطاقة الكهربائية بدءاً من التوليد والرفع بالمحولات والنقل عبر الشبكات والمحطات الفرعية والتوزيع حتى وصولها للمستهلك مع عناصر الحماية."
-            : "Clear overview of electrical power stages from generation and step-up transformation through transmission, substations, and distribution down to consumer protection.",
-          file: "رحلة الكهرباء من المحطة الي المستهلك.pdf"
-        }
-      ];
-
-      listEl.innerHTML = topics.map(t => `
+      const baseTopicsHtml = `
         <div class="topic-resource-card">
-          <h4 class="topic-resource-title">${t.title}</h4>
-          <p class="topic-resource-desc">${t.desc}</p>
-          <a class="topic-file-link" href="${encodeURI(t.file)}" download="${t.file}" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, '${t.file}', '${t.title.replace(/'/g, "\\'")}', '${t.desc.replace(/'/g, "\\'")}')">📄 ${t.file}</a>
+          <h4 class="topic-resource-title">${isAr ? "كابلات الكهرباء" : "Electrical Cables"}</h4>
+          <p class="topic-resource-desc">${isAr
+            ? "دليل عملي لاختيار الكابلات بالمقطع (mm²) وليس بالأمبير فقط، وقراءة البيانات (NYY / XLPE / H07RN-F / LSZH)، وحساب معاملات التصحيح وهبوط الجهد وتيار القصر وموصل الأرضي والتركيب والاختبار والصيانة."
+            : "Practical guide to sizing cables by cross-section (mm²) rather than amps alone, reading cable labels, derating, voltage drop, short-circuit/PE checks, installation, testing & maintenance."
+          }</p>
+          <a class="topic-file-link" href="${encodeURI("الكابلات الكهربائية.pdf")}" download="الكابلات الكهربائية.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'الكابلات الكهربائية.pdf', '${isAr ? "كابلات الكهرباء" : "Electrical Cables"}', '${isAr ? "دليل عملي لاختيار الكابلات بالمقطع (mm²) واختبارها وصيانتها." : "Practical guide to cable sizing and testing."}')">📄 الكابلات الكهربائية.pdf</a>
         </div>
-      `).join("");
+
+        <div class="topic-resource-card">
+          <h4 class="topic-resource-title">${isAr ? "رحلة الكهرباء من محطة التوليد إلى المستهلك" : "Electricity Journey from Generation to Consumer"}</h4>
+          <p class="topic-resource-desc">${isAr
+            ? "شرح مبسط لمراحل انتقال الطاقة الكهربائية بدءاً من التوليد والرفع بالمحولات والنقل عبر الشبكات والمحطات الفرعية والتوزيع حتى وصولها للمستهلك مع عناصر الحماية."
+            : "Clear overview of electrical power stages from generation and step-up transformation through transmission, substations, and distribution down to consumer protection."
+          }</p>
+          <a class="topic-file-link" href="${encodeURI("رحلة الكهرباء من المحطة الي المستهلك.pdf")}" download="رحلة الكهرباء من المحطة الي المستهلك.pdf" target="_blank" rel="noopener noreferrer" onclick="handleResourcePdfClick(event, 'رحلة الكهرباء من المحطة الي المستهلك.pdf', '${isAr ? "رحلة الكهرباء من محطة التوليد إلى المستهلك" : "Electricity Journey"}', '${isAr ? "شرح مراحل انتقال الطاقة الكهربائية من التوليد حتى المستهلك." : "Power transmission and distribution stages."}')">📄 رحلة الكهرباء من المحطة الي المستهلك.pdf</a>
+        </div>
+      `;
+
+      const pmTopicHtml = `
+        <div class="topic-resource-card" id="mepPmTopicCard">
+          <h4 class="topic-resource-title">${isAr ? "نماذج الصيانة الوقائية للأنظمة الكهروميكانيكية" : "Electromechanical Systems Preventive Maintenance Checklists"}</h4>
+          <p class="topic-resource-desc">${isAr
+            ? "دليل شامل (MEP-PM-SOP-2026) يضم 15 نظاماً كهروميكانيكياً و60 نموذج فحص ميداني عبر الدوريات الشهرية (1M) والربع سنوية (3M) والنصف سنوية (6M) والسنوية (12M) مع إمكانية عرض وطباعة النموذج المحدد فقط."
+            : "Comprehensive guide (MEP-PM-SOP-2026) covering 15 MEP systems and 60 checklists across Monthly (1M), Quarterly (3M), Semi-Annual (6M), and Annual (12M) cycles with isolated single-checklist printing."
+          }</p>
+          ${renderMepPmSectionHtml(isAr)}
+        </div>
+      `;
+
+      listEl.innerHTML = baseTopicsHtml + pmTopicHtml;
     }
 
     function renderStaticLabels() {
@@ -2036,18 +2850,21 @@
 
       document.getElementById("heroMainTitle").textContent = isAr ? "أكاديمية سيجما لإدارة المرافق" : "Sigma Facilities Management Academy";
       document.getElementById("heroDesc").textContent = isAr
-        ? "دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة والحاسبات والورش الهندسية."
-        : "Comprehensive practical & training guide for professional facility management across hard services, soft services, calculators & workshops.";
+        ? "دليل عملي وتدريبي شامل لإدارة المرافق باحترافية لجميع الخدمات الصلبة والناعمة والحاسبات والورش الهندسية والموضوعات المهمة."
+        : "Comprehensive practical & training guide for professional facility management across hard services, soft services, calculators, workshops & important topics.";
       document.getElementById("heroCoursesCount").textContent = isAr ? "🎓 عدد الدورات: 13 دورة" : "🎓 Courses: 13";
       document.getElementById("heroHardCount").textContent = isAr ? "⚙️ الخدمات الصلبة: 1 – 6" : "⚙️ Hard Services: 1 – 6";
       document.getElementById("heroSoftCount").textContent = isAr ? "🏢 الخدمات الناعمة: 7 – 13" : "🏢 Soft Services: 7 – 13";
       document.getElementById("heroCalcsCount").textContent = isAr ? "🧮 الحاسبات: 27" : "🧮 Calculators: 27";
+      document.getElementById("heroWorkshopCount").textContent = isAr ? "☀️ الورشة الهندسية: 1" : "☀️ Engineering Workshop: 1";
+      document.getElementById("heroTopicsCount").textContent = isAr ? "📌 الموضوعات المهمة: 3" : "📌 Important Topics: 3";
 
       document.getElementById("navBtnHard").textContent = isAr ? "⚙️ الخدمات الصلبة (1–6)" : "⚙️ Hard Services (1–6)";
       document.getElementById("navBtnSoft").textContent = isAr ? "🏢 الخدمات الناعمة (7–13)" : "🏢 Soft Services (7–13)";
       document.getElementById("navBtnCourses").textContent = isAr ? "🎓 الدورات التدريبية (1–13)" : "🎓 Training Courses (1–13)";
       document.getElementById("navBtnCalcs").textContent = isAr ? "🧮 الحاسبات الهندسية (27)" : "🧮 Engineering Calculators (27)";
-      document.getElementById("navBtnWorkshop").textContent = isAr ? "☀️ الورشة الهندسية" : "☀️ Engineering Workshop";
+      document.getElementById("navBtnWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
+      document.getElementById("navBtnTopics").textContent = isAr ? "📌 الموضوعات المهمة (3)" : "📌 Important Topics (3)";
 
       document.getElementById("hardTitle").textContent = isAr ? "⚙️ الخدمات الصلبة" : "⚙️ Hard Services";
       document.getElementById("hardTopicsHeading").textContent = isAr ? "أقسام الخدمات الصلبة (6 مواضيع):" : "Hard Services Topics (6 Topics):";
@@ -2073,9 +2890,9 @@
       document.getElementById("allCalcsHeading").textContent = isAr ? "جميع الحاسبات الهندسية (27 حاسبة):" : "All Engineering Calculators (27):";
 
       document.getElementById("workshopTitle").textContent = isAr ? "📚 الموارد" : "📚 Resources";
-      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية وموضوعات مهمة" : "Engineering Workshop & Important Topics";
-      document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية" : "☀️ Engineering Workshop";
-      document.getElementById("resTabTopics").textContent = isAr ? "📌 موضوعات مهمة" : "📌 Important Topics";
+      document.getElementById("workshopBadge").textContent = isAr ? "الورشة الهندسية (1) • الموضوعات المهمة (3)" : "Engineering Workshop (1) • Important Topics (3)";
+      document.getElementById("resTabWorkshop").textContent = isAr ? "☀️ الورشة الهندسية (1)" : "☀️ Engineering Workshop (1)";
+      document.getElementById("resTabTopics").textContent = isAr ? "📌 الموضوعات المهمة (3)" : "📌 Important Topics (3)";
 
       document.getElementById("footerText").textContent = isAr
         ? "سيجما لإدارة المرافق — جميع الحقوق محفوظة © 2026 | إعداد م. شريف مصطفى (مهندس كهرباء قوى | PMP | SCE)"
@@ -2084,6 +2901,7 @@
       document.getElementById("bCoursesTxt").textContent = isAr ? "الدورات" : "Courses";
       document.getElementById("bHardTxt").textContent = isAr ? "الخدمات" : "Services";
       document.getElementById("bWorkshopTxt").textContent = isAr ? "الموارد" : "Resources";
+      document.getElementById("bWorkshopSub").textContent = isAr ? "3 موضوعات" : "3 Topics";
       document.getElementById("bCalcsTxt").textContent = isAr ? "الحاسبات" : "Calculators";
       document.getElementById("bCalcsSub").textContent = isAr ? "27 حاسبة" : "27 Calcs";
     }
